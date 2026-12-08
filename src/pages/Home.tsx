@@ -20,6 +20,7 @@ const READING = [
   { id: 'ai', label: 'ai', to: '/ai', sub: 'history + try it' },
   { id: 'game-design', label: 'game design', to: '/game-design', sub: 'history + try it' },
   { id: 'reference', label: 'reference', to: '/reference', sub: 'every tag, explained' },
+  { id: 'blog', label: 'blog', to: '/blog', sub: 'start here' },
 ];
 
 export default function Home() {

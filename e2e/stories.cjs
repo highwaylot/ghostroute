@@ -10,7 +10,7 @@ const B = 'http://localhost:4173';
 
   // home: tiles, preload, transition into /ai
   await p.goto(B + '/', { waitUntil: 'networkidle' });
-  ok('home has ai, game design and reference tiles', (await p.$$eval('.landing-tile-story', (t) => t.map((x) => x.getAttribute('href')).join(','))) === '/ai,/game-design,/reference');
+  ok('home has ai, game design, reference and blog tiles', (await p.$$eval('.landing-tile-story', (t) => t.map((x) => x.getAttribute('href')).join(','))) === '/ai,/game-design,/reference,/blog');
   ok('home does not load the story chunk before the page has loaded', !reqs.slice(0, 5).some((u) => /Story-/.test(u)));
   await p.waitForTimeout(3500);
   ok('home preloads the story chunk in the background', reqs.some((u) => /Story-.*\.js/.test(u)));

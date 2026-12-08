@@ -63,6 +63,10 @@
   white-space: nowrap;
 }
 
+.story-switch-short {
+  display: none;
+}
+
 .story-switch-link:hover {
   color: #fff;
 }
@@ -105,7 +109,19 @@
   }
   .story-switch-link {
     font-size: 13px;
-    padding: 6px 7px;
+    padding: 6px 6px;
+  }
+  /* The long label stays for screen readers; the short one is drawn. */
+  .story-switch-long {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  .story-switch-short {
+    display: inline;
   }
   /* Room for three links next to the full logo: the theme button keeps
      only its icon on a phone. */

@@ -15,6 +15,7 @@ import { PUZZLES } from '../src/data/puzzles';
 import { CSS_PUZZLES } from '../src/data/cssPuzzles';
 import { AI_STORY } from '../src/data/aiStory';
 import { GAME_STORY } from '../src/data/gameStory';
+import { BLOG_POSTS } from '../src/data/blog';
 
 const gateAll = !process.argv.includes('--report-only');
 
@@ -136,6 +137,17 @@ for (const story of [AI_STORY, GAME_STORY]) {
       if (n > 60) findings.push({ where: `${story.id} ${e.year} "${e.title}"`, what: `entry is ${n} words (max 60)`, detail: '', gated: true });
     }
   }
+}
+
+// The blog: friendly guides for people who have never coded, so the same
+// grade 9 cap, checked per paragraph, tip and list item.
+for (const post of BLOG_POSTS) {
+  checkText(`blog ${post.slug} short answer`, post.shortAnswer, 9, true);
+  checkText(`blog ${post.slug} description`, post.description, 9, true);
+  post.blocks.forEach((b, i) => {
+    if (b.kind === 'p' || b.kind === 'tip') checkText(`blog ${post.slug} #${i} ${b.kind}`, b.text, 9, true);
+    if (b.kind === 'list') b.items.forEach((t, j) => checkText(`blog ${post.slug} #${i}.${j} list`, t, 9, true));
+  });
 }
 
 const gatedFails = findings.filter((f) => f.gated);

@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { loadWorkspace } from './workspaceLoader';
 import { loadStory } from './storyLoader';
 import { loadReference } from './referenceLoader';
+import { loadBlog } from './blogLoader';
 
 // Called by the landing pages. Waits until the page has fully loaded and
 // the browser is then idle (or 1.5s where requestIdleCallback is missing),
@@ -19,6 +20,7 @@ export function usePreloadWorkspace() {
       void loadWorkspace();
       void loadStory();
       void loadReference();
+      void loadBlog();
     };
     const schedule = () => {
       if (w.requestIdleCallback) idleId = w.requestIdleCallback(warm, { timeout: 3000 });

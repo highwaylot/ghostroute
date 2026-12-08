@@ -2,6 +2,7 @@ import { SITE_ORIGIN, canonicalUrl } from './pageMeta';
 import { BOOKS, REF_ITEMS, refDescription, titleFor } from './reference';
 import { AI_STORY } from '../data/aiStory';
 import { GAME_STORY } from '../data/gameStory';
+import { BLOG_POSTS } from '../data/blog';
 
 // Build-time only (entry-server.tsx): every page that is prerendered, with
 // its sitemap date and structured data. One list, so the sitemap, the
@@ -12,7 +13,7 @@ type Json = Record<string, unknown>;
 export type PrerenderRoute = {
   path: string;
   // Which lazy page module the route needs up front (CSS and JS).
-  chunk: 'Workspace' | 'Story' | 'Reference' | null;
+  chunk: 'Workspace' | 'Story' | 'Reference' | 'Blog' | null;
   inSitemap: boolean;
   lastmod: string;
   priority: string;
@@ -203,6 +204,62 @@ export function getRoutes(): PrerenderRoute[] {
               ['Reference', '/reference'],
               [r.book.title, `/reference#${r.book.id}`],
               [r.name, r.path],
+            ]),
+          ),
+      }),
+    ),
+    {
+      path: '/blog',
+      chunk: 'Blog',
+      inSitemap: true,
+      lastmod: latest(dates.blog, ...BLOG_POSTS.map((p) => p.published)),
+      priority: '0.8',
+      ogType: 'website',
+      jsonLd: (m) =>
+        graph(
+          {
+            '@type': 'Blog',
+            '@id': `${canonicalUrl('/blog')}#blog`,
+            name: headline(m.title),
+            description: m.description,
+            url: canonicalUrl('/blog'),
+            publisher: { '@id': ORG_ID },
+            isPartOf: { '@id': SITE_ID },
+            blogPost: BLOG_POSTS.map((p) => ({ '@type': 'BlogPosting', headline: p.title, url: canonicalUrl(`/blog/${p.slug}`), datePublished: p.published })),
+          },
+          crumbs([
+            ['tagsmiths', '/'],
+            ['Blog', '/blog'],
+          ]),
+        ),
+    },
+    ...BLOG_POSTS.map(
+      (p): PrerenderRoute => ({
+        path: `/blog/${p.slug}`,
+        chunk: 'Blog',
+        inSitemap: true,
+        lastmod: latest(p.published, dates.blog),
+        priority: '0.7',
+        ogType: 'article',
+        jsonLd: (m) =>
+          graph(
+            {
+              '@type': 'BlogPosting',
+              headline: p.title,
+              description: m.description,
+              image: IMAGE,
+              datePublished: p.published,
+              dateModified: latest(p.published, dates.blog),
+              mainEntityOfPage: canonicalUrl(`/blog/${p.slug}`),
+              author: { '@id': ORG_ID },
+              publisher: { '@id': ORG_ID },
+              isPartOf: { '@id': `${canonicalUrl('/blog')}#blog` },
+              inLanguage: 'en',
+            },
+            crumbs([
+              ['tagsmiths', '/'],
+              ['Blog', '/blog'],
+              [p.title, `/blog/${p.slug}`],
             ]),
           ),
       }),

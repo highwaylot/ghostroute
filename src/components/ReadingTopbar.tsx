@@ -3,10 +3,13 @@ import { Logo } from './Logo';
 import { useSyncExternalStore } from 'react';
 import { useTheme } from '../lib/ThemeContext';
 
+// `short` is the label on a phone, where four links share the bar with
+// the full logo.
 const LINKS = [
-  { id: 'ai', label: 'ai', to: '/ai' },
-  { id: 'game-design', label: 'game design', to: '/game-design' },
-  { id: 'reference', label: 'reference', to: '/reference' },
+  { id: 'blog', label: 'blog', short: 'blog', to: '/blog' },
+  { id: 'ai', label: 'ai', short: 'ai', to: '/ai' },
+  { id: 'game-design', label: 'game design', short: 'games', to: '/game-design' },
+  { id: 'reference', label: 'reference', short: 'ref', to: '/reference' },
 ];
 
 // The navy bar on the reading pages (the two stories and the reference).
@@ -29,7 +32,10 @@ export function ReadingTopbar({ current }: { current: string }) {
       <nav className="story-switch" aria-label="Reading">
         {LINKS.map((l) => (
           <TransitionLink key={l.id} to={l.to} className={`story-switch-link ${l.id === current ? 'active' : ''}`} aria-current={l.id === current ? 'page' : undefined}>
-            {l.label}
+            <span className="story-switch-long">{l.label}</span>
+            <span className="story-switch-short" aria-hidden="true">
+              {l.short}
+            </span>
           </TransitionLink>
         ))}
       </nav>

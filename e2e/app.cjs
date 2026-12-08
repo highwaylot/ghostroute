@@ -15,7 +15,7 @@ const B = 'http://localhost:4173';
   for (const [w, h] of [[1366, 820], [700, 900], [390, 844]]) {
     const pg = await b.newPage({ viewport: { width: w, height: h } });
     const at = [];
-    for (const path of ['/', '/html', '/html/website', '/javascript', '/ai', '/game-design', '/reference', '/reference/html/main']) {
+    for (const path of ['/', '/html', '/html/website', '/javascript', '/ai', '/game-design', '/reference', '/reference/html/main', '/blog', '/blog/how-to-read-error-messages']) {
       await pg.goto(B + path, { waitUntil: 'networkidle' });
       at.push(await logoAt(pg));
     }

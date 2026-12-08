@@ -16,6 +16,7 @@ const CONTENT_FILES: Record<string, string[]> = {
   'track-css': ['src/data/cssSteps.ts', 'src/data/cssChapters.ts'],
   'track-email': ['src/data/emailSteps.ts', 'src/data/emailChapters.ts'],
   site: ['src/pages/Home.tsx', 'src/pages/HtmlHub.tsx'],
+  blog: ['src/data/blog.ts'],
 }
 
 function gitDate(files: string[]): string {

@@ -7,6 +7,7 @@ import NotFound from './pages/NotFound';
 import { getLoadedWorkspace, loadWorkspace } from './lib/workspaceLoader';
 import { getLoadedStory, loadStory } from './lib/storyLoader';
 import { getLoadedReference, loadReference } from './lib/referenceLoader';
+import { getLoadedBlog, loadBlog } from './lib/blogLoader';
 
 // The workspace carries the code editor, every lesson and both Nest books,
 // which is most of the app's weight. Loading it on demand keeps the landing
@@ -33,6 +34,13 @@ function StoryRoute({ id }: { id: 'ai' | 'game-design' }) {
 const LazyReference = lazy(loadReference);
 function ReferenceRoute() {
   const [Component] = useState(() => getLoadedReference()?.default ?? LazyReference);
+  return <Component />;
+}
+
+// The blog: its own chunk too.
+const LazyBlog = lazy(loadBlog);
+function BlogRoute() {
+  const [Component] = useState(() => getLoadedBlog()?.default ?? LazyBlog);
   return <Component />;
 }
 
@@ -75,6 +83,8 @@ function App() {
       {/* One page per Nest entry, plus the list of them all. */}
       <Route path="/reference" element={<ReferenceRoute />} />
       <Route path="/reference/:book/:slug" element={<ReferenceRoute />} />
+      <Route path="/blog" element={<BlogRoute />} />
+      <Route path="/blog/:slug" element={<BlogRoute />} />
       <Route
         path="/javascript"
         element={<ComingSoon title="javascript" backTo="/" backLabel="code." />}

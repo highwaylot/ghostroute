@@ -22,6 +22,7 @@ function ReadingFooter() {
     <footer className="ref-footer">
       <p className="story-small">
         <TransitionLink to="/">← code.</TransitionLink> · <TransitionLink to="/reference">reference</TransitionLink> ·{' '}
+        <TransitionLink to="/blog">blog</TransitionLink> ·{' '}
         <TransitionLink to="/ai">the story of ai</TransitionLink> · <TransitionLink to="/game-design">the story of games</TransitionLink>
         <br />
         tagsmiths is a hobby project by{' '}

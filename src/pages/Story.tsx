@@ -200,7 +200,7 @@ export default function Story({ id }: { id: StoryData['id'] }) {
               <span className="story-next-go">read the {other.label} story →</span>
             </TransitionLink>
             <p className="story-small">
-              <TransitionLink to="/">← back to code.</TransitionLink> · tagsmiths is a hobby project by{' '}
+              <TransitionLink to="/">← back to code.</TransitionLink> · <TransitionLink to="/blog">blog</TransitionLink> · tagsmiths is a hobby project by{' '}
               <a href="https://fenwickvale.com" rel="noopener">
                 Fenwick &amp; Vale
               </a>
