@@ -1,4 +1,4 @@
-import { lazy, Suspense, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
 import Home from './pages/Home';
 import HtmlHub from './pages/HtmlHub';
@@ -8,6 +8,7 @@ import { getLoadedWorkspace, loadWorkspace } from './lib/workspaceLoader';
 import { getLoadedStory, loadStory } from './lib/storyLoader';
 import { getLoadedReference, loadReference } from './lib/referenceLoader';
 import { getLoadedBlog, loadBlog } from './lib/blogLoader';
+import { isProduction } from './lib/env';
 
 // The workspace carries the code editor, every lesson and both Nest books,
 // which is most of the app's weight. Loading it on demand keeps the landing
@@ -44,6 +45,23 @@ function BlogRoute() {
   return <Component />;
 }
 
+// Review mode (tap anything, leave a note) is for preview links only. It
+// is a separate chunk that is only requested after the page has loaded and
+// only where the host is not tagsmiths.com, so production never downloads
+// it and prerendered pages are unaffected.
+const ReviewMode = lazy(() => import('./components/ReviewMode'));
+function ReviewGate() {
+  const [show, setShow] = useState(false);
+  useEffect(() => {
+    if (!isProduction()) setShow(true);
+  }, []);
+  return show ? (
+    <Suspense fallback={null}>
+      <ReviewMode />
+    </Suspense>
+  ) : null;
+}
+
 function Loading() {
   return (
     <div className="route-loading" role="status">
@@ -54,6 +72,7 @@ function Loading() {
 
 function App() {
   return (
+    <>
     <Suspense fallback={<Loading />}>
     <Routes>
       <Route path="/" element={<Home />} />
@@ -92,6 +111,8 @@ function App() {
       <Route path="*" element={<NotFound />} />
     </Routes>
     </Suspense>
+      <ReviewGate />
+    </>
   );
 }
 

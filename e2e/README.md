@@ -16,3 +16,11 @@ node e2e/blog.cjs             # the blog: posts, widgets, the 30-day plan
 Set `CHROMIUM_PATH` to use a Chromium that Playwright did not install.
 Build with `VERCEL_ENV=preview` to see a staging build: every page is then
 `noindex, nofollow` and robots.txt disallows everything.
+
+## Review mode (preview links only)
+
+On any preview link (not tagsmiths.com) a "review" button sits bottom
+left. Turn it on, tap anything, write what should change; notes pin to
+the element and are kept in that browser. "notes" > "copy all notes"
+gives one message with the page, element and note for each. `review.cjs`
+checks it, including that tagsmiths.com never shows or downloads it.
