@@ -61,6 +61,24 @@ const B = 'http://localhost:4173';
   ok('key index opens', !!(await p.$('.sidebar.open')));
   await p.keyboard.press('Escape');
 
+  // A share link must open the shared code every time. It used to lose to
+  // the default page about one load in three, when React redid the first
+  // render and the link had already been erased.
+  const shareCode = '<main><h1>shared-' + 'ok</h1></main>';
+  const shareUrl = `${B}/html/website/sandbox#share=${Buffer.from(shareCode).toString('base64url')}`;
+  let shareHits = 0;
+  for (let i = 0; i < 8; i++) {
+    const sp = await ctx.newPage();
+    await sp.goto(shareUrl, { waitUntil: 'domcontentloaded' });
+    await sp.waitForSelector('.cm-content');
+    await sp.waitForTimeout(500);
+    if ((await sp.textContent('.cm-content')).includes('shared-ok')) shareHits++;
+    await sp.close();
+  }
+  ok('a share link opens the shared code on 8 of 8 loads', shareHits === 8, `${shareHits}/8`);
+  await p.goto(shareUrl, { waitUntil: 'networkidle' });
+  ok('the share payload is taken out of the address after it loads', !p.url().includes('#share='));
+
   // Reloading a deep address straight from the server works (app shell).
   await p.goto(B + '/css/website/nest', { waitUntil: 'networkidle' });
   ok('/css/website/nest loads directly into the CSS Nest', !!(await p.$('.nest-page-title')) && /CSS/.test(await p.title()));

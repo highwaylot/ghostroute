@@ -27,19 +27,35 @@ export function buildShareUrl(sandboxPath: string, code: string): string {
   return `${base}#${SHARE_PARAM}=${toBase64Url(code)}`;
 }
 
-// Reads (and clears) a shared code payload from the current URL fragment.
+// Reads a shared code payload from the current URL fragment and changes
+// nothing. Safe to call while rendering: React may render a component more
+// than once before it commits (a lazy part still loading throws the first
+// try away), so a render must never erase what the next try needs.
 // Returns null when there isn't one or it doesn't decode.
-export function consumeSharedCode(): string | null {
+export function peekSharedCode(): string | null {
   const hash = window.location.hash;
   const prefix = `#${SHARE_PARAM}=`;
   if (!hash.startsWith(prefix)) return null;
   try {
-    const code = fromBase64Url(hash.slice(prefix.length));
-    window.history.replaceState(null, '', window.location.pathname + window.location.search);
-    return code;
+    return fromBase64Url(hash.slice(prefix.length));
   } catch {
     return null;
   }
+}
+
+// Takes the payload out of the address once it has been used, so a reload
+// or a copied address does not replay it.
+export function clearSharedHash(): void {
+  if (window.location.hash.startsWith(`#${SHARE_PARAM}=`)) {
+    window.history.replaceState(null, '', window.location.pathname + window.location.search);
+  }
+}
+
+// Read and clear in one step, for places that run in an event handler.
+export function consumeSharedCode(): string | null {
+  const code = peekSharedCode();
+  if (code !== null) clearSharedHash();
+  return code;
 }
 
 // Rough guard: browsers handle fragments far longer than this, but a

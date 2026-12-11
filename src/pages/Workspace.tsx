@@ -38,6 +38,11 @@ import { PROJECTS } from '../data/projects';
 import { CSS_PUZZLES } from '../data/cssPuzzles';
 import { CSS_PROJECTS } from '../data/cssProjects';
 import { EMAIL_PUZZLES } from '../data/emailPuzzles';
+import { SEC_STEPS, SEC_STARTER } from '../data/secSteps';
+import { SEC_CHAPTERS } from '../data/secChapters';
+import { SEC_PUZZLES } from '../data/secPuzzles';
+import { SEC_PROJECTS } from '../data/secProjects';
+import { SEC_KEY_INDEX, SEC_KEY_CATEGORIES, getSecNestEntry } from '../data/secNest';
 import { EMAIL_PROJECTS } from '../data/emailProjects';
 import type { AssistLevel } from '../lib/useHintLadder';
 import { useSuccessFlash } from '../lib/useSuccessFlash';
@@ -100,7 +105,7 @@ const ASSIST_KEY = 'tagsmiths-assist';
 
 type Mode = 'route' | 'solve' | 'sandbox' | 'myprojects' | 'nest' | 'quickfire';
 type SolveSection = 'puzzles' | 'project';
-type Track = 'html' | 'css' | 'email';
+type Track = 'html' | 'css' | 'email' | 'security';
 
 // One place per track for everything that varies by track — its Route
 // content, its starter code, its storage keys, its puzzle/project sets
@@ -153,10 +158,26 @@ const TRACK_CONFIG = {
     nestGetEntry: getEmailNestEntry,
     nestBlueprints: undefined,
   },
+  security: {
+    basePath: '/security/web',
+    steps: SEC_STEPS,
+    chapters: SEC_CHAPTERS,
+    starter: SEC_STARTER,
+    codeKey: 'tagsmiths-security-code',
+    stepKey: 'tagsmiths-security-step',
+    puzzles: SEC_PUZZLES,
+    projects: SEC_PROJECTS,
+    nestLabel: 'the security book',
+    nestKeyIndex: SEC_KEY_INDEX,
+    nestCategories: SEC_KEY_CATEGORIES,
+    nestGetEntry: getSecNestEntry,
+    nestBlueprints: undefined,
+  },
 } as const;
 
 function trackFromPath(pathname: string): Track {
   if (pathname.startsWith('/css')) return 'css';
+  if (pathname.startsWith('/security')) return 'security';
   if (pathname.startsWith('/html/email')) return 'email';
   return 'html';
 }
@@ -234,18 +255,20 @@ export default function Workspace() {
   const track: Track = trackFromPath(location.pathname);
   const trackConfig = TRACK_CONFIG[track];
   const basePath = trackConfig.basePath;
-  const trackName = track === 'html' ? 'HTML website' : track === 'css' ? 'CSS website' : 'HTML email';
+  const trackName = track === 'html' ? 'HTML website' : track === 'css' ? 'CSS website' : track === 'security' ? 'Web security' : 'HTML email';
   const MODE_NAME: Record<string, string> = { route: 'route', solve: 'solve this code', sandbox: 'sandbox', nest: 'nest', myprojects: 'my projects', quickfire: 'quickfire' };
   // In the searcher's own words, key phrase first, 60 characters at most.
   const TRACK_TITLE: Record<Track, string> = {
     html: 'Learn HTML step by step, free in your browser · tagsmiths',
     css: 'Learn CSS step by step, free in your browser · tagsmiths',
     email: 'Learn to code HTML email templates · tagsmiths',
+    security: 'Learn web security basics, hands-on and free · tagsmiths',
   };
   const TRACK_DESC: Record<Track, string> = {
     html: 'Free HTML course in your browser: build a real web page one tag at a time, in an editor that shows the result as you type. Guided steps, no sign-up.',
     css: 'Free CSS course in your browser: style a real page with selectors, the box model, flexbox, grid and media queries, with a live preview. No sign-up.',
     email: 'Learn to build HTML emails that look right in Gmail and Outlook: table layouts, inline styles and the quirks of each inbox. Free, in your browser.',
+    security: 'Learn web security by fixing a real page: safe forms, links and scripts, and how XSS and phishing work. Hands-on, free, in your browser. No sign-up.',
   };
   const steps = trackConfig.steps;
   const chapters = trackConfig.chapters;
@@ -385,6 +408,8 @@ export default function Workspace() {
   const routeCompleteMessage =
     track === 'css'
       ? "Route complete for now — more CSS chapters are on the way. Try Sandbox to keep styling freely in the meantime."
+      : track === 'security'
+        ? "Route complete — you've fixed every weak spot on the shop page: the form, the links, other people's code, what visitors type and the policy net. Try solve this code to practise spotting them in new places."
       : track === 'email'
         ? "Route complete — you've hardened a small promo email against the way real clients render. Try solve this code to test what stuck, or build one from scratch there."
         : "Route complete — you've written a full page: structure, text, lists, links, media, grouping, and semantic layout. That's real, usable HTML. Try solve this code to test what stuck and build a page from scratch, or the sandbox to build freely.";
@@ -445,7 +470,7 @@ export default function Workspace() {
             onToggleTheme={toggleTheme}
             onRestartRoute={handleRestartRoute}
             onRestartTrack={handleRestartTrack}
-            routeLabel={track === 'html' ? 'html' : track === 'css' ? 'css' : 'email template'}
+            routeLabel={track === 'html' ? 'html' : track === 'css' ? 'css' : track === 'security' ? 'web security' : 'email template'}
           />
         </div>
       </header>

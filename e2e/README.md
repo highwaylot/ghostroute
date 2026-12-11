@@ -11,6 +11,8 @@ node e2e/seo.cjs              # prerendered HTML, takeover, sitemap, no-JS
 node e2e/app.cjs              # workspace, transitions, logo position
 node e2e/stories.cjs          # the ai and game design pages and demos
 node e2e/blog.cjs             # the blog: posts, widgets, the 30-day plan
+node e2e/security.cjs         # the web security track, typed into the editor
+npx tsx e2e/security-data.ts  # every security step, puzzle and project, no browser
 ```
 
 Set `CHROMIUM_PATH` to use a Chromium that Playwright did not install.

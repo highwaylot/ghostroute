@@ -150,6 +150,7 @@ export function getRoutes(): PrerenderRoute[] {
     track('/html/website', 'HTML website course', 'track-html'),
     track('/css/website', 'CSS website course', 'track-css'),
     track('/html/email', 'HTML email course', 'track-email'),
+    track('/security/web', 'Web security course', 'track-security'),
     story(AI_STORY.path, 'ai', '2026-11-07', 'History of AI'),
     story(GAME_STORY.path, 'game-design', '2026-11-07', 'History of games and game design'),
     {

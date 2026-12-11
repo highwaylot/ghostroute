@@ -6,6 +6,11 @@
       "source": "/css",
       "destination": "/css/website",
       "permanent": true
+    },
+    {
+      "source": "/security",
+      "destination": "/security/web",
+      "permanent": true
     }
   ],
   "rewrites": [
@@ -19,6 +24,10 @@
     },
     {
       "source": "/css/website/:path+",
+      "destination": "/app-shell"
+    },
+    {
+      "source": "/security/web/:path+",
       "destination": "/app-shell"
     }
   ],

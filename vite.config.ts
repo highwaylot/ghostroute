@@ -12,9 +12,11 @@ const CONTENT_FILES: Record<string, string[]> = {
   'reference-html': ['src/data/nest.ts'],
   'reference-css': ['src/data/cssNest.ts'],
   'reference-email': ['src/data/emailNest.ts'],
+  'reference-security': ['src/data/secNest.ts'],
   'track-html': ['src/data/steps.ts', 'src/data/chapters.ts'],
   'track-css': ['src/data/cssSteps.ts', 'src/data/cssChapters.ts'],
   'track-email': ['src/data/emailSteps.ts', 'src/data/emailChapters.ts'],
+  'track-security': ['src/data/secSteps.ts', 'src/data/secChapters.ts'],
   site: ['src/pages/Home.tsx', 'src/pages/HtmlHub.tsx'],
   blog: ['src/data/blog.ts'],
 }

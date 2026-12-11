@@ -1,13 +1,14 @@
 import { NEST, type NestEntry } from '../data/nest';
 import { CSS_NEST } from '../data/cssNest';
 import { EMAIL_NEST } from '../data/emailNest';
+import { SEC_NEST } from '../data/secNest';
 
 // The Nest's deep pages, each also published as its own page at
 // /reference/<book>/<slug>, so a search for "html main tag" or "css
 // margin" can land on the one page that answers it. Inside the workspace
 // the Nest is a tool with no addresses; these pages are the addresses.
 
-export type BookId = 'html' | 'css' | 'email';
+export type BookId = 'html' | 'css' | 'email' | 'security';
 
 export type Book = {
   id: BookId;
@@ -52,6 +53,16 @@ export const BOOKS: Book[] = [
     dateKey: 'reference-email',
     entries: EMAIL_NEST,
   },
+  {
+    id: 'security',
+    label: 'web security',
+    title: 'Web security basics',
+    blurb: 'The habits that keep a web page and its visitors safe: forms, links, outside code, what people type, and the attacks each habit stops.',
+    sandbox: '/security/web/sandbox',
+    track: '/security/web',
+    dateKey: 'reference-security',
+    entries: SEC_NEST,
+  },
 ];
 
 export const getBook = (id: string) => BOOKS.find((b) => b.id === id);
@@ -59,6 +70,14 @@ export const getBook = (id: string) => BOOKS.find((b) => b.id === id);
 // '<a href="">' -> 'a-href', '<h1> – <h6>' -> 'h1-h6', 'display: flex' ->
 // 'display-flex', '::before / ::after' -> 'before-after'.
 const SLUG_OVERRIDES: Record<string, string> = {
+  'type="email"': 'input-type-email',
+  'type="password"': 'input-type-password',
+  'autocomplete=""': 'autocomplete',
+  'method="post"': 'form-method-post',
+  'rel="noopener noreferrer"': 'rel-noopener',
+  '<iframe sandbox>': 'iframe-sandbox',
+  'integrity=""': 'subresource-integrity',
+  'XSS (cross-site scripting)': 'xss',
   'style=""': 'style-attribute',
   '<meta name="viewport">': 'meta-viewport',
   '<meta charset="utf-8">': 'meta-charset',
@@ -110,6 +129,25 @@ const NAME_OVERRIDES: Record<string, string> = {
   'email:width/height attributes on <img>': 'Image width and height in HTML email',
   'email:XHTML doctype + MSO conditionals': 'Outlook conditional comments in HTML email',
   'email:preheader text': 'Preheader text in HTML email',
+  'security:type="email"': 'HTML email input (type="email")',
+  'security:type="password"': 'HTML password input (type="password")',
+  'security:autocomplete=""': 'HTML autocomplete for passwords',
+  'security:required + minlength': 'HTML required and minlength attributes',
+  'security:method="post"': 'HTML form method: post vs get',
+  'security:HTTPS': 'HTTPS and mixed content',
+  'security:rel="noopener noreferrer"': 'Link security: rel="noopener noreferrer"',
+  'security:<iframe sandbox>': 'The iframe sandbox attribute',
+  'security:integrity=""': 'Subresource Integrity (the integrity attribute)',
+  'security:textContent vs innerHTML': 'textContent vs innerHTML (stop XSS)',
+  'security:parameterized queries': 'Parameterized queries (stop SQL injection)',
+  'security:secrets in code': 'Why API keys do not belong in a web page',
+  'security:Content-Security-Policy': 'Content-Security-Policy meta tag',
+  'security:cookie flags': 'Cookie flags: HttpOnly, Secure, SameSite',
+  'security:CSRF tokens': 'CSRF tokens',
+  'security:password hashing': 'Password hashing',
+  'security:phishing': 'Phishing',
+  'security:XSS (cross-site scripting)': 'Cross-site scripting (XSS)',
+  'security:SQL injection': 'SQL injection',
 };
 
 export function nameFor(book: BookId, tag: string): string {
@@ -117,6 +155,7 @@ export function nameFor(book: BookId, tag: string): string {
   if (o) return o;
   if (book === 'css') return `CSS ${tag}`;
   if (book === 'email') return `${tag} in HTML email`;
+  if (book === 'security') return `Web security: ${tag}`;
   if (tag.startsWith('<')) return `HTML ${tag} ${/[/–]/.test(tag) ? 'tags' : 'tag'}`;
   return `HTML ${tag.replace(/=""/g, '')} ${tag.includes('/') ? 'attributes' : 'attribute'}`;
 }

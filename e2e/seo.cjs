@@ -11,10 +11,10 @@ const SITE = 'https://www.tagsmiths.com';
   const pick = (html, re) => (html.match(re) || [])[1];
 
   const PAGES = {
-    '/': 'WebSite', '/html': 'CollectionPage', '/html/website': 'LearningResource', '/css/website': 'LearningResource', '/html/email': 'LearningResource',
+    '/': 'WebSite', '/html': 'CollectionPage', '/html/website': 'LearningResource', '/css/website': 'LearningResource', '/html/email': 'LearningResource', '/security/web': 'LearningResource',
     '/ai': 'Article', '/game-design': 'Article', '/reference': 'CollectionPage', '/reference/html/main': 'TechArticle',
     '/reference/css/display-flex': 'TechArticle', '/reference/email/bulletproof-button': 'TechArticle',
-    '/blog': 'Blog', '/blog/what-you-need-to-start-coding': 'BlogPosting',
+    '/reference/security/xss': 'TechArticle', '/blog': 'Blog', '/blog/what-you-need-to-start-coding': 'BlogPosting',
   };
   const titles = new Set();
   for (const [path, type] of Object.entries(PAGES)) {
@@ -44,7 +44,10 @@ const SITE = 'https://www.tagsmiths.com';
   const errors = [];
   const p = await ctx.newPage();
   p.on('pageerror', (e) => errors.push(e.message));
-  p.on('console', (m) => (m.type() === 'error' || /hydrat/i.test(m.text())) && errors.push(`${p.url()}: ${m.text()}`));
+  // The security course's practice page points at fake .example hosts on
+  // purpose, so the browser reports those loads failing. That is not the app.
+  const fakeHost = /Failed to load resource: net::ERR_/;
+  p.on('console', (m) => (m.type() === 'error' || /hydrat/i.test(m.text())) && !(fakeHost.test(m.text()) && /\/security\/web/.test(p.url())) && errors.push(`${p.url()}: ${m.text()}`));
   for (const path of Object.keys(PAGES)) {
     await p.goto(B + path, { waitUntil: 'networkidle' });
     await p.waitForTimeout(300);
@@ -109,7 +112,7 @@ const SITE = 'https://www.tagsmiths.com';
   // Sitemap and robots
   const sm = await (await req.get(B + '/sitemap.xml')).text();
   const locs = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-  ok('sitemap lists 140 pages, each with a lastmod', locs.length === 140 && (sm.match(/<lastmod>\d{4}-\d\d-\d\d<\/lastmod>/g) || []).length === 140, String(locs.length));
+  ok('sitemap lists 160 pages, each with a lastmod', locs.length === 160 && (sm.match(/<lastmod>\d{4}-\d\d-\d\d<\/lastmod>/g) || []).length === 160, String(locs.length));
   let bad = [];
   for (const loc of locs) {
     const path = loc.replace(SITE, '') || '/';

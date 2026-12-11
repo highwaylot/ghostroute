@@ -16,6 +16,10 @@ import { CSS_PUZZLES } from '../src/data/cssPuzzles';
 import { AI_STORY } from '../src/data/aiStory';
 import { GAME_STORY } from '../src/data/gameStory';
 import { BLOG_POSTS } from '../src/data/blog';
+import { SEC_STEPS } from '../src/data/secSteps';
+import { SEC_CHAPTERS } from '../src/data/secChapters';
+import { SEC_NEST } from '../src/data/secNest';
+import { SEC_PUZZLES } from '../src/data/secPuzzles';
 
 const gateAll = !process.argv.includes('--report-only');
 
@@ -106,7 +110,7 @@ function routeVocabulary(name: string, chapters: Chapter[], steps: Step[], taugh
 }
 
 // ---------------------------------------------------------------- run
-for (const [name, ch, st, taught] of [['html', CHAPTERS, STEPS, HTML_TAUGHT], ['css', CSS_CHAPTERS, CSS_STEPS, CSS_TAUGHT], ['email', EMAIL_CHAPTERS, EMAIL_STEPS, {}]] as const) {
+for (const [name, ch, st, taught] of [['html', CHAPTERS, STEPS, HTML_TAUGHT], ['css', CSS_CHAPTERS, CSS_STEPS, CSS_TAUGHT], ['email', EMAIL_CHAPTERS, EMAIL_STEPS, {}], ['security', SEC_CHAPTERS, SEC_STEPS, {}]] as const) {
   for (const c of ch) {
     checkText(`${name} chapter "${c.title}"`, c.blurb, 7, true);
     const n = wordCount(c.blurb);
@@ -119,9 +123,9 @@ for (const [name, ch, st, taught] of [['html', CHAPTERS, STEPS, HTML_TAUGHT], ['
   });
   routeVocabulary(name, ch, st, taught);
 }
-for (const [name, nest] of [['html nest', NEST], ['css nest', CSS_NEST]] as const)
+for (const [name, nest] of [['html nest', NEST], ['css nest', CSS_NEST], ['security nest', SEC_NEST]] as const)
   for (const e of nest) checkText(`${name} ${e.tag}`, [e.whatItDoes, e.whereItGoes, ...e.mistakes].join('\n\n'), 9, gateAll);
-for (const [name, pz] of [['html puzzles', PUZZLES], ['css puzzles', CSS_PUZZLES]] as const)
+for (const [name, pz] of [['html puzzles', PUZZLES], ['css puzzles', CSS_PUZZLES], ['security puzzles', SEC_PUZZLES]] as const)
   for (const p of pz) checkText(`${name} ${p.title}`, [p.prompt, ...p.hints].join('\n\n'), 7, gateAll);
 // The history sections are reading pages, gated at the Nest level. Names
 // of people and things push the measured grade up, so this is checked per

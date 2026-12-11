@@ -7,7 +7,7 @@ import { loadBlog } from '../lib/blogLoader';
 
 type StartViewTransition = (update: () => void) => { finished: Promise<void> };
 
-const isWorkspacePath = (to: string) => /^\/(html\/website|html\/email|css\/website)(\/|$)/.test(to);
+const isWorkspacePath = (to: string) => /^\/(html\/website|html\/email|css\/website|security\/web)(\/|$)/.test(to);
 const isStoryPath = (to: string) => /^\/(ai|game-design)(\/|#|$)/.test(to);
 const isReferencePath = (to: string) => /^\/reference(\/|#|$)/.test(to);
 const isBlogPath = (to: string) => /^\/blog(\/|#|$)/.test(to);

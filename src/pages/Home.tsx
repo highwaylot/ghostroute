@@ -11,6 +11,8 @@ const LANGUAGES = [
   // CSS has no hub page (one track, not several), so it goes straight to
   // its workspace rather than through a chooser the way html does.
   { id: 'css', label: 'css', to: '/css/website', ready: true },
+  // Security goes straight to its workspace too: one track, no chooser.
+  { id: 'security', label: 'security', to: '/security/web', ready: true },
   { id: 'js', label: 'javascript', to: '/javascript', ready: false },
 ];
 
@@ -26,9 +28,9 @@ const READING = [
 export default function Home() {
   usePreloadWorkspace();
   usePageMeta({
-    title: 'Learn HTML and CSS free, in your browser · tagsmiths',
+    title: 'Learn HTML, CSS and web security, free · tagsmiths',
     description:
-      'Free HTML and CSS lessons in your browser: write real code and watch it render as you type. Guided steps, debugging puzzles and a full reference. No sign-up.',
+      'Free HTML, CSS and web security lessons in your browser: write real code and watch it run as you type. Guided steps, puzzles and a full reference. No sign-up.',
     path: '/',
   });
   return (
@@ -41,8 +43,8 @@ export default function Home() {
         <h1 className="landing-hero">code.</h1>
         <p className="landing-mission">we bring the complexity of code to the average person</p>
         <p className="landing-what">
-          Learn HTML and CSS by writing real code in your browser and watching it render as you type. Free, no
-          sign-up, and your work saves in this browser.
+          Learn HTML, CSS and web security by writing real code in your browser and watching it run as you type.
+          Free, no sign-up, and your work saves in this browser.
         </p>
         <div className="landing-tiles">
           {LANGUAGES.map((lang) => (

@@ -6,7 +6,7 @@ import { DiagnosticsPanel } from './DiagnosticsPanel';
 import { PreviewFrame } from './PreviewFrame';
 import { saveAsMyProject } from './MyProjectsPane';
 import { ShareActions } from './ShareActions';
-import { consumeSharedCode } from '../lib/share';
+import { consumeSharedCode, clearSharedHash, peekSharedCode } from '../lib/share';
 
 const SANDBOX_KEY = 'tagsmiths-sandbox';
 
@@ -39,10 +39,18 @@ export function SandboxPane({ sandboxPath }: Props) {
   // A share link someone sent lands here. The receiver sees exactly what the
   // sender saw, but as an unsaved copy: their own stored sandbox is not
   // touched until they choose to keep the shared page.
+  //
+  // The link is only read here, not erased: this initializer can run more
+  // than once before the pane is shown (React redoes a first render when
+  // something lazy inside it is still loading), and a second run must still
+  // find the link. It is erased from the address once the pane is mounted.
   const [initial] = useState(() => {
-    const shared = consumeSharedCode();
+    const shared = peekSharedCode();
     return shared !== null ? { code: shared, shared: true } : { code: loadSandbox(), shared: false };
   });
+  useEffect(() => {
+    if (initial.shared) clearSharedHash();
+  }, [initial.shared]);
   const [code, setCode] = useState(initial.code);
   const [viewingShared, setViewingShared] = useState(initial.shared);
   const [justSaved, setJustSaved] = useState(false);

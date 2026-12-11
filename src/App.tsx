@@ -88,6 +88,12 @@ function App() {
       <Route path="/css/website/:mode" element={<Workspace />} />
       <Route path="/css/website/:mode/:sub" element={<Workspace />} />
       <Route path="/css/website/:mode/:sub/:item" element={<Workspace />} />
+      {/* Web security track — same Workspace again. */}
+      <Route path="/security" element={<Navigate to="/security/web" replace />} />
+      <Route path="/security/web" element={<Workspace />} />
+      <Route path="/security/web/:mode" element={<Workspace />} />
+      <Route path="/security/web/:mode/:sub" element={<Workspace />} />
+      <Route path="/security/web/:mode/:sub/:item" element={<Workspace />} />
       {/* Email track — same Workspace, same reasoning as CSS above. */}
       <Route path="/html/email" element={<Workspace />} />
       <Route path="/html/email/:mode" element={<Workspace />} />
