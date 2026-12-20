@@ -25,6 +25,12 @@ createServer((req, res) => {
   }
   let status = 200;
   if (!f) { f = join(DIST, '404.html'); status = 404; }
-  res.writeHead(status, { 'Content-Type': TYPES[extname(f)] ?? 'application/octet-stream' });
+  // Like Vercel: every headers rule whose source matches the path applies,
+  // and a later rule overrides an earlier one for the same header.
+  const extra = {};
+  for (const rule of cfg.headers ?? []) {
+    if (new RegExp('^' + rule.source + '$').test(p)) for (const h of rule.headers) extra[h.key] = h.value;
+  }
+  res.writeHead(status, { 'Content-Type': TYPES[extname(f)] ?? 'application/octet-stream', ...extra });
   res.end(readFileSync(f));
 }).listen(4173, () => console.log('vserve on 4173'));

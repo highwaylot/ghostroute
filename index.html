@@ -26,14 +26,9 @@
     <meta name="theme-color" content="#0a1440" />
     <!-- Sets the saved (or system) theme before the first paint. The page
          arrives prerendered, so without this a dark-mode reader would see
-         it flash light until the app loaded. Mirrors ThemeContext. -->
-    <script>
-      try {
-        var t = localStorage.getItem('tagsmiths-theme');
-        if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-        document.documentElement.setAttribute('data-theme', t);
-      } catch (e) {}
-    </script>
+         it flash light until the app loaded. A file, not inline code, so the
+         Content-Security-Policy can forbid inline scripts altogether. -->
+    <script src="/theme-init.js"></script>
     <!-- Padding for the no-JavaScript fallback only: these selectors match
          the fallback's own header/main, never the app that replaces them. -->
     <style>#root > header, #root > main { padding: 0 16px; }</style>
@@ -47,11 +42,6 @@
         "publisher": { "@type": "Organization", "name": "Fenwick & Vale", "url": "https://fenwickvale.com" }
       }
     </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
-      rel="stylesheet"
-    />
   </head>
   <body>
     <!--

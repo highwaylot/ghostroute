@@ -13,7 +13,10 @@ const SIZE_KEY = 'tagsmiths-key-size';
 function loadSize(): { width: number; height: number } | null {
   try {
     const raw = localStorage.getItem(SIZE_KEY);
-    return raw ? JSON.parse(raw) : null;
+    const s: unknown = raw ? JSON.parse(raw) : null;
+    const { width, height } = (s ?? {}) as { width?: unknown; height?: unknown };
+    // Only a real, sensible size is used; anything else means the default.
+    return typeof width === 'number' && typeof height === 'number' && width >= 200 && height >= 200 && width <= 4000 && height <= 4000 ? { width, height } : null;
   } catch {
     return null;
   }

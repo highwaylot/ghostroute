@@ -17,7 +17,14 @@ export type SavedProject = {
 export function loadMyProjects(): SavedProject[] {
   try {
     const raw = localStorage.getItem(MY_PROJECTS_KEY);
-    return raw ? JSON.parse(raw) : [];
+    const parsed: unknown = raw ? JSON.parse(raw) : [];
+    // Saved data is only trusted for its shape: anything else (a value from
+    // an older version, a hand-edited one) is dropped, not allowed to crash
+    // the page for good.
+    if (!Array.isArray(parsed)) return [];
+    return parsed
+      .filter((p): p is SavedProject => !!p && typeof p.id === 'string' && typeof p.name === 'string' && typeof p.code === 'string')
+      .map((p) => ({ ...p, savedAt: Number.isFinite(p.savedAt) ? p.savedAt : 0 }));
   } catch {
     return [];
   }

@@ -536,7 +536,8 @@ function Plan30() {
   const raw = useSyncExternalStore(subscribe, readPlan, () => '[]');
   const done = useMemo(() => {
     try {
-      return new Set<number>(JSON.parse(raw));
+      const days: unknown = JSON.parse(raw);
+      return new Set<number>(Array.isArray(days) ? days.filter((d): d is number => Number.isInteger(d) && d >= 1 && d <= 30) : []);
     } catch {
       return new Set<number>();
     }

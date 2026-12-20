@@ -3,7 +3,8 @@ const SOLVED_KEY = 'tagsmiths-puzzles-solved';
 export function loadSolvedPuzzles(): Set<string> {
   try {
     const raw = localStorage.getItem(SOLVED_KEY);
-    return raw ? new Set(JSON.parse(raw)) : new Set();
+    const parsed: unknown = raw ? JSON.parse(raw) : [];
+    return new Set(Array.isArray(parsed) ? parsed.filter((id): id is string => typeof id === 'string') : []);
   } catch {
     return new Set();
   }

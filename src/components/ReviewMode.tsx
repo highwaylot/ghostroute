@@ -22,7 +22,8 @@ const KEY = 'tagsmiths-review-notes';
 
 function load(): Note[] {
   try {
-    return JSON.parse(localStorage.getItem(KEY) ?? '[]');
+    const notes: unknown = JSON.parse(localStorage.getItem(KEY) ?? '[]');
+    return Array.isArray(notes) ? notes.filter((n) => n && typeof n.path === 'string' && typeof n.selector === 'string' && typeof n.text === 'string') : [];
   } catch {
     return [];
   }
