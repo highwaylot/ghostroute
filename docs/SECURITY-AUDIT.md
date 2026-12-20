@@ -25,7 +25,8 @@ from a server and no one to impersonate. The real risks are narrower:
 | 3 | Saved data of the wrong shape crashed pages until storage was cleared | Low | Fixed on staging |
 | 4 | 4 known vulnerabilities in dependencies | Low here, High on paper | Fixed on staging |
 | 5 | Editor pages cannot have a script policy | Low | Open, by design (see below) |
-| 6 | No security.txt, no known DMARC/SPF | Low | Open, needs a decision |
+| 6 | No security.txt | Low | Fixed |
+| 7 | No known SPF/DMARC records for tagsmiths.com | Low | Open, needs a DNS change |
 
 ### 1. Security headers (fixed)
 
@@ -84,15 +85,29 @@ preview would have to move to its own origin, such as `sandbox.tagsmiths.com`,
 which receives code by `postMessage`. It is a real project, worth doing only if
 the editor ever gains accounts or stored data worth protecting.
 
-### 6. Contact and email (open)
+### 6. security.txt (fixed)
 
-- **`/.well-known/security.txt`** (RFC 9116) tells researchers where to report a
-  problem. It needs a contact address that you choose, so I have not added one.
-- **Email spoofing:** if tagsmiths.com does not send email, an `SPF` record
-  `v=spf1 -all` and a `DMARC` record `p=reject` stop anyone sending mail that
-  looks like it comes from you. This matters more now that the site teaches
-  about phishing. DNS lookups were not possible from the audit environment, so
-  I do not know whether they exist. Check at your DNS provider.
+`/.well-known/security.txt` (RFC 9116) tells researchers where to report a
+problem. It points at the contact form on fenwickvale.com, so no email address
+is published. It expires on 2027-12-01 and must be renewed before then; the
+audit check fails when fewer than 30 days remain. The form is a general business
+enquiry form; a dedicated security page would be tidier if reports ever arrive.
+
+### 7. Email spoofing (open)
+
+If tagsmiths.com does not send email, two DNS records stop anyone sending mail
+that looks like it comes from you. That matters more now that the site teaches
+about phishing. DNS lookups were not possible from the audit environment, so I
+do not know whether they exist. Check at your DNS provider, and add them as
+TXT records if they are missing:
+
+| Name | Type | Value |
+|------|------|-------|
+| `tagsmiths.com` (or `@`) | TXT | `v=spf1 -all` |
+| `_dmarc.tagsmiths.com` (or `_dmarc`) | TXT | `v=DMARC1; p=reject; adkim=s; aspf=s` |
+
+If the domain does send email (a mailbox, a newsletter), do not add these as
+written: SPF must then list the services that send it.
 
 ## Verified safe
 

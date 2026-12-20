@@ -35,6 +35,14 @@ const EDITORS = ['/html/website', '/css/website', '/html/email', '/security/web'
   ok("editor pages forbid being framed (and nothing that would break the preview)", editors.every(([, c]) => c === "frame-ancestors 'none'"), editors.map(([, c]) => c).join(' | '));
   ok('static assets are cached for a year, immutable', /immutable/.test((await head('/' + (await (await ctx.request.get(B + '/')).text()).match(/\/assets\/[^"]+\.js/)[0].slice(1)))['cache-control'] ?? ''));
 
+  // RFC 9116: a security.txt with a contact, a future expiry under a year, and its own address.
+  const st = await ctx.request.get(B + '/.well-known/security.txt');
+  const stText = await st.text();
+  const expires = new Date((stText.match(/^Expires:\s*(.+)$/m) || [])[1] || 0);
+  const daysLeft = (expires - Date.now()) / 864e5;
+  ok('security.txt is served as UTF-8 text with a contact and a canonical address', st.status() === 200 && /text\/plain; charset=utf-8/.test(st.headers()['content-type'] || '') && /^Contact:\s*https:\/\//m.test(stText) && /^Canonical:\s*https:\/\/www\.tagsmiths\.com\/\.well-known\/security\.txt/m.test(stText));
+  ok('security.txt has not expired and is renewed within a year', daysLeft > 30 && daysLeft < 366, `${Math.round(daysLeft)} days left`);
+
   // ------------------------------------------------- no inline script anywhere
   const sm = await (await ctx.request.get(B + '/sitemap.xml')).text();
   const locs = [...sm.matchAll(/<loc>https:\/\/www\.tagsmiths\.com([^<]*)<\/loc>/g)].map((m) => m[1] || '/');

@@ -1,0 +1,8 @@
+# Found a security problem on tagsmiths.com? Thank you. Please tell us
+# through the contact form below, with the page address and what you saw.
+# This is a free hobby site with no accounts or stored personal data,
+# run by Fenwick & Vale. We will read every report and reply when we can.
+Contact: https://fenwickvale.com/#ask-h
+Expires: 2027-12-01T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://www.tagsmiths.com/.well-known/security.txt
