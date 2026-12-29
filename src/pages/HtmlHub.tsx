@@ -9,14 +9,14 @@ const TRACKS = [
   {
     id: 'website',
     label: 'website',
-    desc: 'Structure, text, lists, links, media, layout — build a real page.',
+    desc: 'Build a complete page: structure, text, lists, links, images and layout.',
     to: '/html/website',
     ready: true,
   },
   {
     id: 'email',
     label: 'email template',
-    desc: 'Table layouts, inline styles, and client quirks — a genuinely different ruleset.',
+    desc: 'Build a promotional email with table layouts and inline styles, coded for Gmail and Outlook.',
     to: '/html/email',
     ready: true,
   },
@@ -27,7 +27,7 @@ export default function HtmlHub() {
   usePageMeta({
     title: 'Learn HTML: build a web page or an email · tagsmiths',
     description:
-      'Two free HTML courses in your browser: build a real web page one tag at a time, or build an HTML email that looks right in Gmail and Outlook.',
+      'Two free HTML courses: build a complete web page from the first tag, or code an HTML email for Gmail and Outlook with table layouts and inline styles.',
     path: '/html',
   });
   return (
@@ -40,7 +40,7 @@ export default function HtmlHub() {
           ← code.
         </TransitionLink>
         <span className="landing-eyebrow">html</span>
-        <h1 className="landing-hero landing-hero-sub">what are you building?</h1>
+        <h1 className="landing-hero landing-hero-sub">choose a course.</h1>
         <div className="landing-tiles landing-tiles-grid">
           {TRACKS.map((track) => (
             <TransitionLink key={track.id} to={track.to} className="landing-tile landing-tile-card">

@@ -412,6 +412,6 @@ export const AI_STORY: Story = {
   meta: {
     title: 'History of AI: a timeline from Turing to ChatGPT',
     description:
-      'The history of AI in plain words, from Turing and Ada Lovelace to ChatGPT. Chat with ELIZA, train a perceptron and try a next-word guesser in your browser.',
+      'A sourced timeline of artificial intelligence, from Ada Lovelace and Alan Turing to ChatGPT. Includes a working ELIZA chatbot and a trainable perceptron.',
   },
 };

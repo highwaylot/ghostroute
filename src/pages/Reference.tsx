@@ -25,7 +25,7 @@ function ReadingFooter() {
         <TransitionLink to="/blog">blog</TransitionLink> ·{' '}
         <TransitionLink to="/ai">the story of ai</TransitionLink> · <TransitionLink to="/game-design">the story of games</TransitionLink>
         <br />
-        tagsmiths is a hobby project by{' '}
+        tagsmiths is run by{' '}
         <a href="https://fenwickvale.com" rel="noopener">
           Fenwick &amp; Vale
         </a>
@@ -37,18 +37,18 @@ function ReadingFooter() {
 
 function Hub() {
   usePageMeta({
-    title: 'HTML and CSS reference, in plain English · tagsmiths',
+    title: 'HTML, CSS and web security reference · tagsmiths',
     description:
-      'Every HTML tag and CSS property the tagsmiths lessons teach, explained in plain English: what it does, where it goes, a working example and common mistakes.',
+      'Reference pages for HTML tags, CSS properties, HTML email and web security. Each covers what it does, where it goes, an example and common mistakes.',
     path: '/reference',
   });
   return (
     <main className="ref-main view-settle" id="ref-main">
       <span className="story-eyebrow">reference</span>
-      <h1 className="story-h1">HTML and CSS, explained in plain English.</h1>
+      <h1 className="story-h1">HTML, CSS and web security reference</h1>
       <p className="story-intro">
-        {REF_ITEMS.length} short pages, one for each tag, property and trick the lessons use. Each one says what the thing does, where it goes, and
-        the mistakes people make with it, with an example you can open in the editor.
+        {REF_ITEMS.length} pages on the tags, properties and techniques used in the courses. Each gives a short definition, where the
+        code goes, an example and the common mistakes.
       </p>
       <nav className="ref-jump" aria-label="Books">
         {BOOKS.map((b) => (

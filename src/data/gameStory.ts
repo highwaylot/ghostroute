@@ -469,6 +469,6 @@ export const GAME_STORY: Story = {
   meta: {
     title: 'History of video games and game design · tagsmiths',
     description:
-      'The history of video games in plain words, from senet and Pong to Minecraft, plus the ideas designers use to make games fun. Tune a tiny game yourself.',
+      'A history of games from senet and Pong to Minecraft, and the design principles behind them. Includes a small game with adjustable gravity, jump and speed.',
   },
 };

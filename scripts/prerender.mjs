@@ -106,7 +106,7 @@ for (const route of routes) {
 // Deeper workspace addresses (/html/website/sandbox, …) get the plain app:
 // they are panes of a track, canonically the track itself, not pages.
 const shell = page({
-  meta: { title: 'tagsmiths', description: 'Free HTML and CSS lessons in your browser.', path: '/', noindex: true },
+  meta: { title: 'tagsmiths', description: 'Free courses in HTML, CSS and web security.', path: '/', noindex: true },
   route: { chunk: 'Workspace', ogType: 'website', jsonLd: () => ({}) },
 }).replace(/\s*<link rel="canonical"[^>]*>/, '').replace(/\s*<script type="application\/ld\+json">[\s\S]*?<\/script>/, '');
 

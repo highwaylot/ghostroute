@@ -15,7 +15,7 @@ export default function ComingSoon({ title, backTo, backLabel, previewTo }: Prop
   usePreloadWorkspace();
   usePageMeta({
     title: `${title} (coming soon) · tagsmiths`,
-    description: `The ${title} track is not built yet. HTML and CSS are live on tagsmiths now.`,
+    description: `The ${title} course is not available yet. HTML, CSS, HTML email and web security courses are available now.`,
     path: `/${title.toLowerCase()}`,
     noindex: true,
   });
@@ -33,7 +33,7 @@ export default function ComingSoon({ title, backTo, backLabel, previewTo }: Prop
         <p className="landing-blurb">
           {previewTo
             ? "Not finished, but there's an early draft of the Route to poke at."
-            : "This track isn't built yet. HTML (website and email) and CSS are live now."}
+            : "This course is not available yet. HTML, CSS and web security are available now."}
         </p>
         {!previewTo && (
           <p className="landing-blurb">
@@ -43,6 +43,10 @@ export default function ComingSoon({ title, backTo, backLabel, previewTo }: Prop
             ·{' '}
             <TransitionLink to="/css/website" className="landing-back">
               css →
+            </TransitionLink>{' '}
+            ·{' '}
+            <TransitionLink to="/security/web" className="landing-back">
+              security →
             </TransitionLink>
           </p>
         )}

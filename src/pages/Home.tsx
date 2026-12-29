@@ -19,10 +19,10 @@ const LANGUAGES = [
 // Reading sections: the stories behind the code, with a few hands-on
 // demos, and the reference.
 const READING = [
-  { id: 'ai', label: 'ai', to: '/ai', sub: 'history + try it' },
-  { id: 'game-design', label: 'game design', to: '/game-design', sub: 'history + try it' },
-  { id: 'reference', label: 'reference', to: '/reference', sub: 'every tag, explained' },
-  { id: 'blog', label: 'blog', to: '/blog', sub: 'start here' },
+  { id: 'ai', label: 'ai', to: '/ai', sub: 'history and demos' },
+  { id: 'game-design', label: 'game design', to: '/game-design', sub: 'history and demos' },
+  { id: 'reference', label: 'reference', to: '/reference', sub: 'tags and properties' },
+  { id: 'blog', label: 'blog', to: '/blog', sub: 'beginner guides' },
 ];
 
 export default function Home() {
@@ -30,7 +30,7 @@ export default function Home() {
   usePageMeta({
     title: 'Learn HTML, CSS and web security, free · tagsmiths',
     description:
-      'Free HTML, CSS and web security lessons in your browser: write real code and watch it run as you type. Guided steps, puzzles and a full reference. No sign-up.',
+      'Free courses in HTML, CSS, HTML email and web security. Write code in your browser, see the result as you type and have each step checked. No account required.',
     path: '/',
   });
   return (
@@ -43,8 +43,8 @@ export default function Home() {
         <h1 className="landing-hero">code.</h1>
         <p className="landing-mission">we bring the complexity of code to the average person</p>
         <p className="landing-what">
-          Learn HTML, CSS and web security by writing real code in your browser and watching it run as you type.
-          Free, no sign-up, and your work saves in this browser.
+          Free courses in HTML, CSS and web security. Write the code in your browser, see the result as you type and
+          have each step checked. No account or installation required.
         </p>
         <div className="landing-tiles">
           {LANGUAGES.map((lang) => (

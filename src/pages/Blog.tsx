@@ -83,7 +83,7 @@ function Footer() {
         <TransitionLink to="/reference">reference</TransitionLink> · <TransitionLink to="/ai">the story of ai</TransitionLink> ·{' '}
         <TransitionLink to="/game-design">the story of games</TransitionLink>
         <br />
-        tagsmiths is a hobby project by{' '}
+        tagsmiths is run by{' '}
         <a href="https://fenwickvale.com" rel="noopener">
           Fenwick &amp; Vale
         </a>
@@ -108,18 +108,18 @@ function PostCard({ post }: { post: BlogPost }) {
 
 function Hub() {
   usePageMeta({
-    title: 'Learn to code blog: friendly, hands-on guides · tagsmiths',
+    title: 'Learn to code: guides for beginners · tagsmiths',
     description:
-      'Friendly, hands-on guides for people starting to code: what you need, how to read errors and a 30-day plan. Every post has something to try right on the page.',
+      'Guides for people with no coding experience: what you need to start, how to read an error message and a 30-day practice plan. Each includes an exercise.',
     path: '/blog',
   });
   return (
     <main className="ref-main view-settle" id="blog-main">
       <span className="story-eyebrow">blog</span>
-      <h1 className="story-h1">Starting to code? Start here.</h1>
+      <h1 className="story-h1">Coding guides for beginners</h1>
       <p className="story-intro">
-        Short, friendly guides for the very beginning, written for people who have never coded before. Every post has something to play with:
-        a quiz, a game or a tiny editor, right on the page. No sign-up, nothing to install.
+        Written for readers with no coding experience. Each guide answers one question and includes an exercise to
+        complete on the page.
       </p>
       <div className="blog-cards">
         {BLOG_POSTS.map((p) => (

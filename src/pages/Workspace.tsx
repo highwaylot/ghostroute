@@ -265,10 +265,10 @@ export default function Workspace() {
     security: 'Learn web security basics, hands-on and free · tagsmiths',
   };
   const TRACK_DESC: Record<Track, string> = {
-    html: 'Free HTML course in your browser: build a real web page one tag at a time, in an editor that shows the result as you type. Guided steps, no sign-up.',
-    css: 'Free CSS course in your browser: style a real page with selectors, the box model, flexbox, grid and media queries, with a live preview. No sign-up.',
-    email: 'Learn to build HTML emails that look right in Gmail and Outlook: table layouts, inline styles and the quirks of each inbox. Free, in your browser.',
-    security: 'Learn web security by fixing a real page: safe forms, links and scripts, and how XSS and phishing work. Hands-on, free, in your browser. No sign-up.',
+    html: `A free ${TRACK_CONFIG.html.steps.length}-step HTML course. Build a web page from the first heading to the full layout, with a live preview and a check on every step.`,
+    css: `A free ${TRACK_CONFIG.css.steps.length}-step CSS course. Style a page with selectors, the box model, flexbox and media queries, with a live preview and a check on every step.`,
+    email: `A free ${TRACK_CONFIG.email.steps.length}-step course in HTML email. Prepare a promotional email for Gmail and Outlook with table layouts, inline styles and a bulletproof button.`,
+    security: `A free ${TRACK_CONFIG.security.steps.length}-step web security course. Secure a practice sign-up page: forms, links, third-party code, user input and content policy.`,
   };
   const steps = trackConfig.steps;
   const chapters = trackConfig.chapters;

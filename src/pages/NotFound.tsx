@@ -22,14 +22,14 @@ export default function NotFound() {
       <main className="landing-inner view-settle">
         <span className="landing-eyebrow">404</span>
         <h1 className="landing-hero landing-hero-sub">page not found.</h1>
-        <p className="landing-blurb">That address does not match anything here.</p>
+        <p className="landing-blurb">No page exists at this address.</p>
         <p className="landing-blurb">
           <TransitionLink to="/" className="landing-back">
             ← home
           </TransitionLink>{' '}
           ·{' '}
           <TransitionLink to="/html/website" className="landing-back">
-            start the HTML route →
+            html course →
           </TransitionLink>
         </p>
       </main>

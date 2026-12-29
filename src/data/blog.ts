@@ -32,13 +32,13 @@ export type BlogPost = {
 export const BLOG_POSTS: BlogPost[] = [
   {
     slug: 'what-you-need-to-start-coding',
-    title: 'What do you need to start coding? Less than you think.',
+    title: 'What you need to start coding',
     seoTitle: "What do you need to start coding? A beginner's checklist",
     description:
-      'Everything you need to start coding, and all the things you don\'t. A friendly checklist, a tiny editor to try right now and a quiz to pick your first language.',
+      'A computer, a browser and a place to type code are enough to start. Includes a checklist, a working editor and a quiz for choosing a first language.',
     published: '2026-12-08',
     shortAnswer:
-      "A computer, a web browser and a place to type code. That's it. You don't need a fancy laptop, a head for math or any money. Everything else can wait until you need it.",
+      'A computer, a web browser and a place to type code. You do not need a fast laptop, advanced math or paid software.',
     blocks: [
       { kind: 'h2', id: 'the-list', text: 'The whole list fits on a sticky note' },
       {
@@ -115,13 +115,13 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     slug: 'how-to-read-error-messages',
-    title: "Error messages aren't scary. They're clues.",
+    title: 'How to read an error message',
     seoTitle: 'How to read an error message: a beginner\'s guide',
     description:
-      'Error messages tell you what went wrong and where. Learn to read one in five steps, then play spot the bug and take a real JavaScript error apart.',
+      'Find the line number, read the message and fix the first error. Includes four debugging exercises and a JavaScript error explained part by part.',
     published: '2026-12-08',
     shortAnswer:
-      'An error message tells you what went wrong and where. Find the line number first, then read the first sentence. Fix the first error before the rest, because one mistake often causes many.',
+      'An error message states what went wrong and where. Find the line number, read the first sentence and fix the first error before the others. One mistake often causes several.',
     blocks: [
       { kind: 'h2', id: 'everyone', text: 'Every coder sees errors all day' },
       {
@@ -174,10 +174,10 @@ export const BLOG_POSTS: BlogPost[] = [
     title: 'Learn to code in 20 minutes a day',
     seoTitle: 'How to learn to code in 20 minutes a day: a 30-day plan',
     description:
-      'Short daily practice beats long weekend sessions. See what 20 minutes a day adds up to. Then follow a free 30-day plan, from your first tag to a page online.',
+      'A free 30-day coding plan at 20 minutes a day, ending with a web page online. Each day names one task, and most link to the lesson or reference page for it.',
     published: '2026-12-08',
     shortAnswer:
-      'Short, daily practice beats long sessions once a week. Twenty minutes a day for 30 days is 10 hours. That is enough to build your first web page and put it online.',
+      'Practice in short daily sessions instead of one long session a week. Twenty minutes a day for 30 days is 10 hours. This plan uses them to build one web page and put it online.',
     blocks: [
       { kind: 'h2', id: 'add-up', text: 'Small sessions add up fast' },
       { kind: 'p', text: 'Drag the slider to see what a little time each day turns into.' },

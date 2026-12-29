@@ -5,11 +5,11 @@ export function SiteFooter() {
   return (
     <footer className="site-footer">
       <p>
-        tagsmiths is a hobby project by{' '}
+        tagsmiths is run by{' '}
         <a href="https://fenwickvale.com" rel="noopener">
           Fenwick &amp; Vale
         </a>
-        . No accounts, no cookies, no analytics. Your work is saved in this browser only.
+        . No accounts, no cookies, no analytics. Your work is saved only in this browser.
       </p>
     </footer>
   );
