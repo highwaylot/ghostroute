@@ -33,7 +33,7 @@
 
 .ref-facts {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
   margin: 22px 0 8px;
 }
@@ -55,13 +55,13 @@
 
 .ref-fact dd {
   margin: 0;
-  font-size: 14.5px;
+  font-size: 15px;
   line-height: 1.45;
   overflow-wrap: anywhere;
 }
 
 .ref-h2 {
-  font-size: 21px;
+  font-size: 20px;
   font-weight: 800;
   letter-spacing: -0.01em;
   margin: 34px 0 8px;
@@ -151,7 +151,7 @@
 }
 
 .ref-pager-link code {
-  font-size: 13.5px;
+  font-size: 14px;
   overflow-wrap: anywhere;
 }
 
@@ -174,11 +174,12 @@
 .ref-jump {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 6px;
   margin-bottom: 8px;
 }
 
 .ref-jump .demo-chip {
+  padding: 6px 9px;
   text-decoration: none;
 }
 
@@ -221,14 +222,14 @@
 }
 
 .ref-list-tag {
-  font-size: 13.5px;
+  font-size: 14px;
   font-weight: 600;
   color: var(--link);
   overflow-wrap: anywhere;
 }
 
 .ref-list-desc {
-  font-size: 14.5px;
+  font-size: 15px;
   line-height: 1.5;
   color: var(--ink-dim);
 }

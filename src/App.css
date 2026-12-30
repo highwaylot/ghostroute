@@ -90,7 +90,7 @@
   padding: 0 14px;
   color: #9aa4d4;
   cursor: pointer;
-  border-radius: 7px;
+  border-radius: 6px;
   background: none;
   border: none;
   white-space: nowrap;
@@ -129,7 +129,7 @@
   gap: 6px;
   font-family: var(--sans);
   font-weight: 700;
-  font-size: 12.5px;
+  font-size: 13px;
   height: 36px;
   padding: 0 14px;
   border-radius: 8px;
@@ -202,7 +202,7 @@
 .solve-mini-hub-label {
   flex-shrink: 0;
   font-family: var(--mono);
-  font-size: 10.5px;
+  font-size: 11px;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: var(--ink-dim);
@@ -227,7 +227,7 @@
 .solve-mini-hub-stat {
   flex-shrink: 0;
   font-family: var(--mono);
-  font-size: 10.5px;
+  font-size: 11px;
   font-weight: 700;
   color: var(--ink-dim);
 }
@@ -246,7 +246,7 @@
 }
 
 .accordion-section {
-  border-radius: 16px;
+  border-radius: 12px;
   overflow: hidden;
 }
 
@@ -256,16 +256,16 @@
   align-items: center;
   gap: 16px;
   text-align: left;
-  background: linear-gradient(135deg, var(--navy), #1a2456);
+  background: var(--navy);
   border: none;
-  border-radius: 16px;
+  border-radius: 12px;
   padding: 16px 20px;
   color: #fff;
   cursor: pointer;
 }
 
 .accordion-section.expanded .accordion-header {
-  border-radius: 16px 16px 0 0;
+  border-radius: 12px 12px 0 0;
   cursor: default;
 }
 
@@ -273,7 +273,7 @@
   flex-shrink: 0;
   width: 40px;
   height: 40px;
-  border-radius: 11px;
+  border-radius: 10px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -321,7 +321,7 @@
 
 .accordion-header-stat-lbl {
   font-family: var(--mono);
-  font-size: 9px;
+  font-size: 11px;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: #8b93c4;
@@ -346,7 +346,7 @@
   background: var(--bg);
   border: 1px solid var(--line);
   border-top: none;
-  border-radius: 0 0 16px 16px;
+  border-radius: 0 0 12px 12px;
   transition: grid-template-rows 0.25s ease, border-color 0.25s ease;
 }
 
@@ -465,7 +465,7 @@
 .rail-window-label {
   display: block;
   font-family: var(--mono);
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: #9aa4d4; /* was #7783b8, 4.3:1 on the rail navy */
@@ -517,7 +517,7 @@
 .assist-label {
   flex-shrink: 0;
   font-family: var(--mono);
-  font-size: 10.5px;
+  font-size: 11px;
   letter-spacing: 0.07em;
   text-transform: uppercase;
   color: var(--assist-label);
@@ -538,7 +538,7 @@
   color: var(--assist-btn-fg);
   font-family: var(--mono);
   font-weight: 700;
-  font-size: 11.5px;
+  font-size: 12px;
   cursor: pointer;
 }
 
@@ -553,7 +553,7 @@
 }
 
 .assist-desc {
-  font-size: 11.5px;
+  font-size: 12px;
   color: var(--assist-desc);
   text-transform: lowercase;
 }
@@ -570,7 +570,7 @@
   width: 32px;
   height: 32px;
   border-radius: 8px;
-  font-size: 13.5px;
+  font-size: 14px;
 }
 
 .assist-control.large .assist-desc {
@@ -595,15 +595,16 @@
   display: block;
   font-family: var(--mono);
   font-size: 11px;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #8f9ada;
+  color: #9aa4d4;
+  margin-bottom: 8px;
 }
 
 .chapter-substep {
   display: block;
   font-family: var(--mono);
-  font-size: 10.5px;
+  font-size: 11px;
   letter-spacing: 0.05em;
   text-transform: uppercase;
   color: #6d78ab;
@@ -612,7 +613,7 @@
 
 .chapter-blurb {
   margin: 0;
-  font-size: 14.5px;
+  font-size: 15px;
   line-height: 1.55;
   color: #eef0ff;
   max-width: 72ch;
@@ -697,7 +698,7 @@
 
 .label {
   font-family: var(--mono);
-  font-size: 11.5px;
+  font-size: 12px;
   color: var(--ghost);
   white-space: nowrap;
 }
@@ -809,7 +810,7 @@
   padding-top: 10px;
   border-top: 1px solid rgba(255, 255, 255, 0.1);
   color: #9aa0b4;
-  font-size: 12.5px;
+  font-size: 13px;
   font-style: italic;
   line-height: 1.5;
 }
@@ -882,7 +883,7 @@
   background: var(--navy);
   color: #fff;
   padding: 16px;
-  border-radius: 14px;
+  border-radius: 12px;
   box-shadow: 0 12px 40px rgba(10, 14, 30, 0.4);
   z-index: 30;
   /* Only the results list scrolls — the header (with the close button),
@@ -935,7 +936,7 @@
 }
 
 .sidebar h2 {
-  font-size: 11.5px;
+  font-size: 12px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: #8f9ada;
@@ -960,7 +961,7 @@
 .key-search {
   width: 100%;
   padding: 9px 11px;
-  border-radius: 7px;
+  border-radius: 6px;
   border: 1px solid rgba(255, 255, 255, 0.14);
   background: rgba(255, 255, 255, 0.06);
   color: #fff;
@@ -984,10 +985,10 @@
 
 .key-cat {
   font-family: var(--mono);
-  font-size: 10.5px;
+  font-size: 11px;
   letter-spacing: 0.03em;
   padding: 4px 9px;
-  border-radius: 20px;
+  border-radius: 999px;
   border: 1px solid rgba(255, 255, 255, 0.14);
   background: rgba(255, 255, 255, 0.04);
   color: #9aa4d4;
@@ -1015,7 +1016,7 @@
 
 .key-item {
   padding: 9px 8px;
-  border-radius: 7px;
+  border-radius: 6px;
 }
 
 .key-item:hover {
@@ -1045,7 +1046,7 @@
 .key-example {
   margin: 0;
   font-family: var(--mono);
-  font-size: 11.5px;
+  font-size: 12px;
   line-height: 1.5;
   color: #a8d8ff;
   background: rgba(0, 0, 0, 0.25);
@@ -1087,7 +1088,7 @@
 
 .key-empty {
   color: #7783b8;
-  font-size: 12.5px;
+  font-size: 13px;
 }
 
 /* Editor / output panels — fixed, comfortable heights instead of fighting
@@ -1134,7 +1135,7 @@
   gap: 10px;
   padding: 8px 14px;
   font-family: var(--mono);
-  font-size: 10.5px;
+  font-size: 11px;
   letter-spacing: 0.07em;
   text-transform: uppercase;
   color: var(--ink-dim);
@@ -1172,7 +1173,7 @@
 }
 
 .btn-sm {
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 600;
   padding: 5px 11px;
   border-radius: 6px;
@@ -1185,8 +1186,8 @@
 }
 
 .btn-primary:hover:not(:disabled) {
-  background: var(--blue-bright);
-  border-color: var(--blue-bright);
+  background: #2f54cf;
+  border-color: #2f54cf;
 }
 
 .btn-secondary {
@@ -1242,7 +1243,7 @@
   width: 28px;
   height: 28px;
   padding: 0;
-  border-radius: 7px;
+  border-radius: 6px;
   border: 1px solid transparent;
   background: none;
   color: var(--ink-dim);
@@ -1270,9 +1271,9 @@
 
 .sandbox-inline-form input {
   font-family: var(--sans);
-  font-size: 11.5px;
+  font-size: 12px;
   padding: 4px 8px;
-  border-radius: 5px;
+  border-radius: 6px;
   border: 1px solid var(--blue);
   background: var(--surface);
   color: var(--ink);
@@ -1498,7 +1499,7 @@
 }
 
 .stat-label {
-  font-size: 10.5px;
+  font-size: 11px;
   letter-spacing: 0.07em;
   text-transform: uppercase;
   color: var(--ink-dim);
@@ -1508,7 +1509,7 @@
 
 .stat .val {
   font-family: var(--mono);
-  font-size: 21px;
+  font-size: 20px;
   font-weight: 600;
 }
 
@@ -1552,9 +1553,9 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 4px 2px;
+  padding: 6px 2px;
   font-family: var(--mono);
-  font-size: 10.5px;
+  font-size: 11px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -1593,7 +1594,7 @@
   gap: 6px;
   padding: 6px 2px;
   font-family: var(--mono);
-  font-size: 10.5px;
+  font-size: 11px;
   font-weight: 600;
   color: var(--ink-dim);
   background: none;
@@ -1656,8 +1657,15 @@
   color: #fff;
 }
 
+.tier-card.active .tier-card-check,
+.tier-card.active.solved .tier-card-check,
+:root[data-theme='dark'] .tier-card.active .tier-card-check {
+  background: #fff;
+  color: #2a4cc4;
+}
+
 .tier-card.active .tier-card-snip {
-  background: rgba(255, 255, 255, 0.15);
+  background: rgba(10, 14, 40, 0.3);
 }
 
 .tier-card.solved {
@@ -1668,15 +1676,6 @@
 .tier-card.solved .tier-card-check {
   background: var(--ok);
   color: #fff;
-}
-
-.tier-card.active .tier-card-check {
-  background: rgba(255, 255, 255, 0.2);
-  color: #fff;
-}
-
-.tier-card.active.solved .tier-card-check {
-  background: var(--ok);
 }
 
 .tier-card-check {
@@ -1705,7 +1704,7 @@
   border-radius: 999px;
   padding: 0 6px;
   font-family: var(--mono);
-  font-size: 10px;
+  font-size: 11px;
 }
 
 .tier-card-body {
@@ -1725,10 +1724,10 @@
 .tier-card-snip {
   align-self: flex-start;
   font-family: var(--mono);
-  font-size: 10.5px;
+  font-size: 11px;
   color: var(--ink-dim);
   background: var(--panel);
-  border-radius: 5px;
+  border-radius: 6px;
   padding: 2px 6px;
   max-width: 100%;
   overflow: hidden;
@@ -1775,7 +1774,7 @@
 
 .puzzle-prompt {
   margin: 0;
-  font-size: 14.5px;
+  font-size: 15px;
   color: var(--ink);
   line-height: 1.5;
 }
@@ -1797,7 +1796,7 @@
 
 .puzzle-body .hint {
   margin: 0;
-  font-size: 13.5px;
+  font-size: 14px;
   color: var(--hint-fg);
   background: var(--hint-bg);
   border: 1px solid var(--hint-border);
@@ -1903,7 +1902,7 @@
   font-weight: 700;
   font-size: 13px;
   padding: 10px 11px;
-  border-radius: 7px;
+  border-radius: 6px;
   border: 1px dashed var(--line);
   background: none;
   color: var(--link);
@@ -1916,7 +1915,7 @@
 }
 
 .myprojects-empty {
-  font-size: 12.5px;
+  font-size: 13px;
   color: var(--ink-dim);
   line-height: 1.5;
   padding: 4px 4px 0;
@@ -1961,7 +1960,7 @@
   align-items: center;
   gap: 6px;
   padding: 6px 10px;
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 600;
   color: #fff;
 }
@@ -1969,7 +1968,7 @@
 .myprojects-item {
   display: flex;
   align-items: center;
-  border-radius: 7px;
+  border-radius: 6px;
 }
 
 .myprojects-item:hover {
@@ -2088,7 +2087,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  font-size: 13.5px;
+  font-size: 14px;
   color: var(--ink-dim);
   background: none;
   border: none;
@@ -2158,7 +2157,7 @@
 
 .diagnostics-title {
   font-family: var(--mono);
-  font-size: 10.5px;
+  font-size: 11px;
   letter-spacing: 0.07em;
   text-transform: uppercase;
   color: var(--ink-dim);
@@ -2166,7 +2165,7 @@
 
 .diagnostics-summary {
   font-family: var(--mono);
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 600;
 }
 
@@ -2243,7 +2242,7 @@
 
 .diagnostic-explain {
   margin: 0;
-  font-size: 12.5px;
+  font-size: 13px;
   line-height: 1.5;
   color: var(--ink-dim);
 }
@@ -2277,7 +2276,7 @@
 .nest-spine-sub {
   display: block;
   font-family: var(--mono);
-  font-size: 10.5px;
+  font-size: 11px;
   color: #9aa8e8;
   margin-bottom: 18px;
 }
@@ -2294,7 +2293,7 @@
 .nest-spine-tabs button {
   flex: 1;
   font-family: var(--mono);
-  font-size: 11.5px;
+  font-size: 12px;
   text-transform: lowercase;
   padding: 7px 0;
   border-radius: 6px;
@@ -2313,9 +2312,9 @@
   display: block;
   width: 100%;
   font-family: var(--sans);
-  font-size: 12.5px;
+  font-size: 13px;
   padding: 8px 10px;
-  border-radius: 7px;
+  border-radius: 6px;
   border: 1px solid rgba(255, 255, 255, 0.18);
   background: rgba(0, 0, 0, 0.2);
   color: #fff;
@@ -2344,7 +2343,7 @@
 .nest-chapter-head {
   display: block;
   font-family: var(--mono);
-  font-size: 10.5px;
+  font-size: 11px;
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: #9aa4d4; /* was #6f79b8, 4.1:1 on the spine navy */
@@ -2356,7 +2355,7 @@
   width: 100%;
   text-align: left;
   padding: 7px 10px;
-  border-radius: 7px;
+  border-radius: 6px;
   border: none;
   background: none;
   color: #cdd3f5;
@@ -2403,7 +2402,7 @@
 }
 
 .nest-lede {
-  font-size: 15.5px;
+  font-size: 16px;
   line-height: 1.65;
 }
 
@@ -2428,7 +2427,7 @@
 
 .nest-page-nav button {
   font-family: var(--mono);
-  font-size: 12.5px;
+  font-size: 13px;
   padding: 10px 16px;
   border-radius: 8px;
   border: 1px solid var(--line);
@@ -2521,7 +2520,7 @@
 
 .nest-stat-label {
   font-family: var(--mono);
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--ink-dim);
@@ -2529,7 +2528,7 @@
 
 .nest-stat-value {
   font-family: var(--sans);
-  font-size: 13.5px;
+  font-size: 14px;
   font-weight: 700;
   color: var(--ink);
 }
@@ -2548,7 +2547,7 @@
 
 .nest-section p {
   margin: 0;
-  font-size: 14.5px;
+  font-size: 15px;
   line-height: 1.6;
   color: var(--ink);
 }
@@ -2584,7 +2583,7 @@
 
 .nest-related-chip {
   font-family: var(--mono);
-  font-size: 12.5px;
+  font-size: 13px;
   padding: 6px 10px;
   border-radius: 6px;
   border: 1px solid var(--line);
@@ -2652,7 +2651,7 @@
 
 .quickfire-intro p {
   margin: 0 0 8px;
-  font-size: 13.5px;
+  font-size: 14px;
   line-height: 1.55;
   color: var(--ink);
 }
@@ -2682,7 +2681,7 @@
 
 .quickfire-stat-label {
   font-family: var(--mono);
-  font-size: 10.5px;
+  font-size: 11px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--ink-dim);
@@ -2698,7 +2697,7 @@
 .quickfire-card {
   background: var(--navy);
   color: #fff;
-  border-radius: 14px;
+  border-radius: 12px;
   padding: 20px 22px;
   display: flex;
   flex-direction: column;
@@ -2722,7 +2721,7 @@
 
 .quickfire-eyebrow {
   font-family: var(--mono);
-  font-size: 10.5px;
+  font-size: 11px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: #9aa4d4;
@@ -2747,7 +2746,7 @@
   color: #fff;
   background: rgba(255, 255, 255, 0.1);
   padding: 2px 6px;
-  border-radius: 5px;
+  border-radius: 6px;
 }
 
 .quickfire-correct {
@@ -2885,7 +2884,7 @@
 
 .settings-confirm p {
   margin: 0 0 10px;
-  font-size: 12.5px;
+  font-size: 13px;
   line-height: 1.5;
   color: var(--ink);
 }
@@ -2970,7 +2969,7 @@
 .shared-banner p {
   margin: 0;
   flex: 1 1 260px;
-  font-size: 13.5px;
+  font-size: 14px;
 }
 
 .shared-banner-actions {
@@ -2981,7 +2980,7 @@
 
 .share-manual {
   font-family: var(--mono);
-  font-size: 11.5px;
+  font-size: 12px;
   width: min(320px, 100%);
   padding: 5px 8px;
   border-radius: 6px;
@@ -3089,8 +3088,22 @@
 
 /* Link from a Nest page to the same entry's page under /reference. */
 .nest-page-permalink {
-  display: inline-block;
-  font-size: 12.5px;
+  display: block;
+  width: fit-content;
+  padding: 4px 0;
+  font-size: 13px;
   color: var(--link);
-  margin: -4px 0 12px;
+  margin: -14px 0 18px;
+}
+
+/* Dark mode: the editor's stock theme is a neutral grey. Give it the
+   site's navy, so the coding window belongs to the page around it. */
+:root[data-theme='dark'] .cm-editor,
+:root[data-theme='dark'] .cm-editor .cm-gutters {
+  background-color: var(--navy);
+}
+
+:root[data-theme='dark'] .cm-editor .cm-activeLine,
+:root[data-theme='dark'] .cm-editor .cm-activeLineGutter {
+  background-color: rgba(143, 160, 255, 0.08);
 }

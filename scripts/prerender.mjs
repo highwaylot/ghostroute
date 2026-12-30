@@ -15,7 +15,7 @@
 // page is noindex, nofollow and robots.txt disallows everything, so
 // production is the only copy search engines can index.
 
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -27,6 +27,11 @@ const HOLD_INDEX = Boolean(process.env.VERCEL_ENV) && process.env.VERCEL_ENV !==
 const { render, getRoutes } = await import(pathToFileURL(join(ROOT, 'dist-ssr', 'entry-server.js')).href);
 const template = readFileSync(join(DIST, 'index.html'), 'utf8');
 const manifest = JSON.parse(readFileSync(join(DIST, '.vite', 'manifest.json'), 'utf8'));
+
+// The text font every page uses. Preloading it starts the download with the
+// page rather than after the stylesheet, so text settles sooner.
+const FONT = readdirSync(join(DIST, 'assets')).find((f) => /^manrope-latin-(?!ext).*\.woff2$/.test(f));
+if (!FONT) throw new Error('prerender: the main font is missing from dist/assets');
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const canonical = (path) => SITE + (path === '/' ? '/' : path);
@@ -78,7 +83,7 @@ function page({ meta, body, route, prerendered = true }) {
   const ld = route ? JSON.stringify(route.jsonLd(meta), null, 0).replace(/</g, '\\u003c') : null;
   html = html.replace(/\s*<script type="application\/ld\+json">[\s\S]*?<\/script>/, () => (ld ? `\n    <script type="application/ld+json">${ld}</script>` : ''));
   const { css, js } = assetsFor(route?.chunk ?? null);
-  const links = [...css.map((f) => `<link rel="stylesheet" crossorigin href="/${f}">`), ...js.map((f) => `<link rel="modulepreload" crossorigin href="/${f}">`)];
+  const links = [`<link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/${FONT}">`, ...css.map((f) => `<link rel="stylesheet" crossorigin href="/${f}">`), ...js.map((f) => `<link rel="modulepreload" crossorigin href="/${f}">`)];
   if (links.length) html = html.replace('</head>', () => `    ${links.join('\n    ')}\n  </head>`);
   if (HOLD_INDEX) html = html.replace('<html lang="en">', '<html lang="en" data-hold-index>');
   if (body !== undefined) {

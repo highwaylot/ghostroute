@@ -106,7 +106,9 @@ const SITE = 'https://www.tagsmiths.com';
 
   // Deeper workspace addresses get the app shell and still work.
   const r3 = await p.goto(B + '/html/website/sandbox', { waitUntil: 'networkidle' });
-  ok('/html/website/sandbox: 200 and the sandbox works', r3.status() === 200 && !!(await p.$('.cm-content')));
+  // The network can go quiet just before the app draws, so give it a moment.
+  const drew = await p.waitForSelector('.cm-content', { timeout: 5000 }).then(() => true, () => false);
+  ok('/html/website/sandbox: 200 and the sandbox works', r3.status() === 200 && drew);
   ok('…and its canonical is the track', (await p.$eval('link[rel=canonical]', (l) => l.href)) === SITE + '/html/website');
 
   // Sitemap and robots

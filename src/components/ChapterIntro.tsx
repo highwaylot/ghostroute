@@ -7,8 +7,8 @@ type Props = {
   current: number;
 };
 
-// Pure knowledge content for the "chapter info" tab — no step-specific
-// assignment here, that lives in GhostTip under the "step" tab.
+// Pure knowledge content for the chapter window. No step-specific
+// assignment here, that lives in GhostTip in the window below.
 export function ChapterIntro({ chapters, steps, current }: Props) {
   const step = steps[current];
   if (!step) return null;

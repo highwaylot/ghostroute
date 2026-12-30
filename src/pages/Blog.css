@@ -16,7 +16,7 @@
   font-size: 0.9em;
   background: var(--panel);
   border: 1px solid var(--line);
-  border-radius: 5px;
+  border-radius: 6px;
   padding: 1px 5px;
 }
 
@@ -27,7 +27,7 @@
 /* On this page */
 .blog-toc {
   margin: 22px 0 4px;
-  font-size: 14.5px;
+  font-size: 15px;
 }
 
 .blog-toc-title {
@@ -57,9 +57,7 @@
   padding: 16px 18px 16px 20px;
   background: var(--hint-bg);
   border: 1px solid var(--hint-border);
-  border-radius: 4px 14px 14px 14px;
-  transform: rotate(-0.4deg);
-  box-shadow: 0 6px 16px -10px rgba(144, 84, 10, 0.5);
+  border-radius: 4px 12px 12px 12px;
 }
 
 .blog-tip-title {
@@ -71,7 +69,7 @@
 
 .blog-tip p {
   margin: 0;
-  font-size: 15.5px;
+  font-size: 16px;
   line-height: 1.6;
 }
 
@@ -118,20 +116,12 @@
   gap: 6px;
   padding: 20px 22px 18px;
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: 12px;
   background: var(--surface);
   text-decoration: none;
   color: var(--ink);
   overflow: hidden;
   transition: transform 0.15s ease, border-color 0.15s ease;
-}
-
-.blog-card::before {
-  content: '';
-  position: absolute;
-  inset: 0 0 auto 0;
-  height: 4px;
-  background: linear-gradient(90deg, var(--blue), #e0862c, #3ac981);
 }
 
 .blog-card:hover {
@@ -202,7 +192,7 @@
   padding: 12px 14px;
   border: 1px solid var(--line);
   border-radius: 12px;
-  font-size: 15.5px;
+  font-size: 16px;
   font-weight: 600;
   cursor: pointer;
   transition: background 0.15s ease, border-color 0.15s ease;
@@ -337,7 +327,7 @@
   text-transform: uppercase;
   letter-spacing: 0.08em;
   padding: 1px 7px;
-  border-radius: 20px;
+  border-radius: 999px;
   margin-right: 4px;
   color: #fff;
   background: #d6455f;
@@ -403,7 +393,7 @@
   border-bottom: 1px solid var(--line);
   background: transparent;
   color: var(--ink);
-  font-size: 14.5px;
+  font-size: 15px;
   text-align: left;
   cursor: pointer;
 }
@@ -560,7 +550,7 @@
 /* 30-day plan */
 .plan-progress {
   height: 10px;
-  border-radius: 5px;
+  border-radius: 6px;
   background: var(--panel);
   border: 1px solid var(--line);
   margin-top: 14px;
@@ -570,7 +560,7 @@
 .plan-bar {
   display: block;
   height: 100%;
-  background: linear-gradient(90deg, var(--blue), #3ac981);
+  background: var(--blue);
   transition: width 0.3s ease;
 }
 
@@ -604,7 +594,7 @@
 
 .plan-day {
   font-family: var(--mono);
-  font-size: 11.5px;
+  font-size: 12px;
   color: var(--ink-dim);
   width: 46px;
   flex-shrink: 0;
@@ -656,8 +646,5 @@
 @media (prefers-reduced-motion: reduce) {
   .confetti {
     display: none;
-  }
-  .blog-tip {
-    transform: none;
   }
 }

@@ -55,7 +55,6 @@ export function InstructionsRail({
 
         {steps[current] && (
           <div className="rail-window">
-            <span className="rail-window-label">chapter info</span>
             <ChapterIntro chapters={chapters} steps={steps} current={current} />
           </div>
         )}

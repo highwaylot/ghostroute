@@ -103,7 +103,7 @@ const EDITORS = ['/html/website', '/css/website', '/html/email', '/security/web'
   ok('no Content-Security-Policy violations on any page type', violations.length === 0, violations.slice(0, 3).join(' | '));
 
   // ---------------------------------------------- nothing is fetched from Google
-  const external = [...new Set(requests.map((u) => new URL(u).hostname).filter((h) => h !== 'localhost'))];
+  const external = [...new Set(requests.map((u) => new URL(u).hostname).filter((h) => h !== 'localhost' && !h.endsWith('.example')))]; // .example: the security lesson's fake addresses, which exist nowhere
   ok('visiting every page contacts no other host (no Google Fonts)', external.length === 0, external.join(', '));
   await p.goto(B + '/', { waitUntil: 'networkidle' });
   ok('the self-hosted fonts load', await p.evaluate(async () => { await document.fonts.ready; return document.fonts.check('800 16px Manrope') && document.fonts.check('400 14px "IBM Plex Mono"'); }));
