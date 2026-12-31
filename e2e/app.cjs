@@ -36,6 +36,31 @@ const B = 'http://localhost:4173';
   ok('home: typing pong on the page still starts it', !!(await p.waitForSelector('.landing--pong', { timeout: 2000 }).catch(() => null)));
   await p.keyboard.press('Escape');
 
+  // Pong fits the screen on a computer and a phone, and a phone can start
+  // it: the letters to tap are on the page. Quit brings the page back.
+  for (const [w, h, touch] of [[1366, 768, false], [390, 844, true]]) {
+    const c4 = await b.newContext({ viewport: { width: w, height: h }, hasTouch: touch });
+    const q = await c4.newPage();
+    await q.goto(B + '/', { waitUntil: 'networkidle' });
+    const letters = await q.$eval('.code-flow', (c) => c.__codeflow.letters().every((l) => l.y > 0 && l.y < c.clientHeight && l.x > 0 && l.x < c.clientWidth));
+    ok(`${w}px: pong's letters are on the page`, letters);
+    if (touch) {
+      await q.evaluate(() => scrollTo(0, 1e5));
+      for (let i = 0; i < 4; i++) {
+        const at = await q.$eval('.code-flow', (c, n) => { const l = c.__codeflow.letters()[n]; const r = c.getBoundingClientRect(); return [l.x + r.x, l.y + r.y]; }, i);
+        await q.touchscreen.tap(...at);
+      }
+    } else await q.keyboard.type('pong');
+    const box = await q.waitForSelector('.landing--pong .code-flow', { timeout: 2000 }).then((c) => c.boundingBox(), () => null);
+    ok(`${w}px: the game fills the screen exactly`, !!box && box.x === 0 && box.y === 0 && box.width === w && box.height === h, JSON.stringify(box));
+    if (touch) await q.touchscreen.tap(200, 600);
+    else await q.keyboard.press(' ');
+    ok(`${w}px: the ball is served`, await q.$eval('.code-flow', (c) => c.dataset.serving === 'false'));
+    await q.click('.pong-quit');
+    ok(`${w}px: quit brings the page back`, !(await q.$('.landing--pong')) && (await q.isVisible('.home-start')));
+    await c4.close();
+  }
+
   // The focus layout: chosen in settings, kept after a reload, reversible,
   // and never touches the code being written.
   await p.goto(B + '/html/website', { waitUntil: 'networkidle' });

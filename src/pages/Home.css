@@ -17,8 +17,7 @@
 
 /* The ambient canvas sits behind everything and never takes the pointer,
    so the tiles are exactly as clickable as before it existed. Pong mode
-   flips pointer-events on (from the component) and dims the content so a
-   paddle-chasing mouse can't accidentally navigate away mid-game. */
+   flips pointer-events on (from the component). */
 .code-flow {
   position: absolute;
   inset: 0;
@@ -27,27 +26,38 @@
   display: block;
 }
 
+/* Pong gets the whole screen: the page is hidden, not dimmed, and does not
+   scroll behind the game. */
 .landing--pong .landing-inner {
-  opacity: 0.1;
-  pointer-events: none;
-  transition: opacity 0.25s ease;
+  visibility: hidden;
 }
 
-/* Visible exit from pong — the Escape key doesn't exist on a phone. Sits
-   under the canvas-drawn HUD in the top-right. */
+.landing--pong .code-flow {
+  position: fixed;
+  z-index: 40;
+  background: var(--bar);
+}
+
+html:has(.landing--pong) {
+  overflow: hidden;
+}
+
+/* Sits in the bar the game draws. The Escape key doesn't exist on a phone. */
 .pong-quit {
   display: none;
-  position: absolute;
-  top: 56px;
-  right: 14px;
-  z-index: 3;
-  font-family: var(--mono);
-  font-size: 12px;
-  padding: 8px 12px;
+  position: fixed;
+  top: 12px;
+  right: 16px;
+  z-index: 41;
+  height: 36px;
+  padding: 0 14px;
   border-radius: 8px;
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  background: rgba(10, 14, 40, 0.7);
+  border: 1px solid rgba(178, 180, 226, 0.45);
+  background: transparent;
   color: #fff;
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 700;
   cursor: pointer;
 }
 
@@ -56,9 +66,8 @@
 }
 
 .pong-quit:hover {
-  background: color-mix(in srgb, var(--blue) 50%, transparent);
+  border-color: var(--lavender);
 }
-
 
 .landing-inner {
   position: relative;
@@ -225,10 +234,6 @@
 
 .site-footer a {
   color: #dcddf7;
-}
-
-.landing--pong .site-footer {
-  opacity: 0.1;
 }
 
 .landing-tile:active {

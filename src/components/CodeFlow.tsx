@@ -39,13 +39,15 @@ const LETTER_HIT_RADIUS = 34;
 const LETTER_HOVER_RADIUS = 64; // a letter freezes while the cursor is this close, so it's catchable
 const LETTER_MARGIN = 36;
 const LETTER_SEPARATION = 56; // min distance between two letters' centres
+// The game has the whole screen: a bar with the score, the court under it.
+const PONG_BAR = 60;
 const TAP_SLOP = 10; // a touch that moves less than this is a tap, not a drag
 const CLICK_BOOST = 1.12; // mid-rally click: ball speed multiplier
 
 // Four draw buckets: 2 sizes × 2 tones. Particles are allocated in bucket
 // order so each frame sets font/fillStyle only four times.
 const BUCKET_FONT = ['12px', '12px', '16px', '16px'];
-const BUCKET_COLOR = ['rgba(154, 168, 232, ', 'rgba(84, 120, 240, ', 'rgba(154, 168, 232, ', 'rgba(84, 120, 240, '];
+const BUCKET_COLOR = ['rgba(154, 168, 232, ', 'rgba(188, 184, 247, ', 'rgba(154, 168, 232, ', 'rgba(188, 184, 247, '];
 const BUCKET_BASE_ALPHA = [0.18, 0.22, 0.26, 0.3];
 
 type Mode = 'static' | 'flow' | 'pong';
@@ -65,6 +67,7 @@ export function CodeFlow() {
     // a coarse pointer (finger) gets touch-flavoured HUD copy
     const coarse = typeof window.matchMedia === 'function' && window.matchMedia('(pointer: coarse)').matches;
     const mono = getComputedStyle(document.documentElement).getPropertyValue('--mono') || 'monospace';
+    const sans = getComputedStyle(document.documentElement).getPropertyValue('--sans') || 'sans-serif';
 
     let width = 0;
     let height = 0;
@@ -124,6 +127,10 @@ export function CodeFlow() {
       inner.top = r.top - h.top - LETTER_MARGIN;
       inner.right = r.right - h.left + LETTER_MARGIN;
       inner.bottom = r.bottom - h.top + LETTER_MARGIN;
+      // Phones: the column runs to the page's end, so the letters' only room
+      // is the strip under the footer text.
+      const foot = host.querySelector('.site-footer p');
+      if (foot && !sidesHaveRoom()) inner.bottom = foot.getBoundingClientRect().bottom - h.top + 24;
     };
     const sidesHaveRoom = () => inner.left > 80 && width - inner.right > 80;
     const spawnLetter = (i: number, fromBottom: boolean) => {
@@ -172,7 +179,7 @@ export function CodeFlow() {
     // boost), anything more is a drag that steered the paddle.
     const touch = { active: false, x: 0, y: 0, moved: false };
     const onPointerMove = (e: PointerEvent) => {
-      const r = host.getBoundingClientRect();
+      const r = canvas.getBoundingClientRect();
       mx = e.clientX - r.left;
       my = e.clientY - r.top;
       mouseInside = mx >= 0 && my >= 0 && mx <= width && my <= height;
@@ -204,7 +211,7 @@ export function CodeFlow() {
       }
     };
     const onPointerDown = (e: PointerEvent) => {
-      const r = host.getBoundingClientRect();
+      const r = canvas.getBoundingClientRect();
       const cx = e.clientX - r.left;
       const cy = e.clientY - r.top;
       if (mode === 'pong') {
@@ -261,9 +268,12 @@ export function CodeFlow() {
     // Ball back to center, trail cleared, waiting on a serve — called on
     // entering pong and after every point, so a scored point visibly
     // resets instead of leaving the ball off-screen until the next click.
+    const topY = () => PONG_BAR + 28;
+    // A finger covers the bottom edge of a phone, so the paddle sits higher.
+    const bottomY = () => height - (coarse ? 96 : 40);
     const resetBall = () => {
       pong.ballX = width / 2;
-      pong.ballY = height / 2;
+      pong.ballY = (topY() + bottomY()) / 2;
       pong.ballVX = 0;
       pong.ballVY = 0;
       pong.trail.fill(-100);
@@ -290,13 +300,14 @@ export function CodeFlow() {
       mode = 'pong';
       pong.playerScore = 0;
       pong.aiScore = 0;
+      host.classList.add('landing--pong');
+      resize();
       pong.playerX = width / 2;
       pong.aiX = width / 2;
       resetBall();
       canvas.style.pointerEvents = 'auto';
       canvas.style.touchAction = 'none'; // dragging the paddle must not scroll the page
       canvas.dataset.mode = 'pong';
-      host.classList.add('landing--pong');
     };
     const exitPong = () => {
       mode = reduced ? 'static' : 'flow';
@@ -304,6 +315,8 @@ export function CodeFlow() {
       canvas.style.touchAction = '';
       canvas.dataset.mode = mode;
       host.classList.remove('landing--pong');
+      resize();
+      scatter();
       resetLetters();
       if (reduced) drawStatic();
     };
@@ -334,8 +347,10 @@ export function CodeFlow() {
 
     // --- sizing ------------------------------------------------------------
     const resize = () => {
-      width = host.clientWidth;
-      height = host.clientHeight;
+      // The game fills the window, however long the page behind it is.
+      width = mode === 'pong' ? window.innerWidth : host.clientWidth;
+      height = mode === 'pong' ? window.innerHeight : host.clientHeight;
+      pong.paddleW = Math.min(110, width * 0.26);
       dpr = Math.min(MAX_DPR, window.devicePixelRatio || 1);
       canvas.width = Math.round(width * dpr);
       canvas.height = Math.round(height * dpr);
@@ -350,13 +365,16 @@ export function CodeFlow() {
       }
       measureInner();
       for (let i = 0; i < 4; i++) keepOut(i);
+      if (mode === 'pong' && pong.serving) resetBall();
       if (mode === 'static') drawStatic();
     };
     let resizeTimer = 0;
-    const ro = new ResizeObserver(() => {
+    const resizeSoon = () => {
       window.clearTimeout(resizeTimer);
       resizeTimer = window.setTimeout(resize, 80);
-    });
+    };
+    const ro = new ResizeObserver(resizeSoon);
+    window.addEventListener('resize', resizeSoon);
 
     // --- drawing -----------------------------------------------------------
     const drawParticles = (alphaScale: number) => {
@@ -491,7 +509,6 @@ export function CodeFlow() {
 
     const stepPong = (dt: number) => {
       const p = pong;
-      const topY = 34;
       if (mouseInside) p.playerX += (mx - p.playerX) * Math.min(1, dt * 26);
       p.playerX = Math.max(p.paddleW / 2, Math.min(width - p.paddleW / 2, p.playerX));
 
@@ -504,7 +521,7 @@ export function CodeFlow() {
       let aiTarget = p.aiX;
       let aiMax = AI_MAX_SPEED * dt;
       if (!p.serving && p.ballVY < 0) {
-        const t = (p.ballY - topY) / -p.ballVY;
+        const t = (p.ballY - topY()) / -p.ballVY;
         let predX = p.ballX + p.ballVX * t;
         const span = width - 2 * p.ballR;
         predX = Math.abs(((predX - p.ballR) % (2 * span) + 2 * span) % (2 * span));
@@ -531,7 +548,6 @@ export function CodeFlow() {
         p.ballX = width - p.ballR;
         p.ballVX = -Math.abs(p.ballVX);
       }
-      const bottomY = height - 34;
       const hit = (paddleX: number, paddleY: number, dirUp: boolean) => {
         const withinX = Math.abs(p.ballX - paddleX) <= p.paddleW / 2 + p.ballR;
         const crossing = dirUp ? p.ballY + p.ballR >= paddleY && p.ballVY > 0 : p.ballY - p.ballR <= paddleY && p.ballVY < 0;
@@ -546,12 +562,12 @@ export function CodeFlow() {
         burst(p.ballX, p.ballY);
         return true;
       };
-      hit(p.playerX, bottomY, true) || hit(p.aiX, topY, false);
+      if (!hit(p.playerX, bottomY(), true)) hit(p.aiX, topY(), false);
 
       if (p.ballY > height + 30) {
         p.aiScore++;
         resetBall();
-      } else if (p.ballY < -30) {
+      } else if (p.ballY < PONG_BAR + p.ballR) {
         p.playerScore++;
         resetBall();
       }
@@ -559,15 +575,25 @@ export function CodeFlow() {
 
     const drawPong = () => {
       const p = pong;
-      ctx.fillStyle = 'rgba(84, 120, 240, 0.9)';
-      const bottomY = height - 34;
-      const topY = 34;
+      const mid = (topY() + bottomY()) / 2;
+
+      // half-way line
+      ctx.strokeStyle = 'rgba(178, 180, 226, 0.3)';
+      ctx.lineWidth = 1;
+      ctx.setLineDash([6, 10]);
       ctx.beginPath();
-      ctx.roundRect(p.playerX - p.paddleW / 2, bottomY, p.paddleW, p.paddleH, 5);
+      ctx.moveTo(0, mid);
+      ctx.lineTo(width, mid);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.fillStyle = '#bcb8f7';
+      ctx.beginPath();
+      ctx.roundRect(p.playerX - p.paddleW / 2, bottomY(), p.paddleW, p.paddleH, 5);
       ctx.fill();
-      ctx.fillStyle = 'rgba(154, 168, 232, 0.8)';
+      ctx.fillStyle = 'rgba(185, 187, 230, 0.6)';
       ctx.beginPath();
-      ctx.roundRect(p.aiX - p.paddleW / 2, topY - p.paddleH, p.paddleW, p.paddleH, 5);
+      ctx.roundRect(p.aiX - p.paddleW / 2, topY() - p.paddleH, p.paddleW, p.paddleH, 5);
       ctx.fill();
 
       // ball trail as fading digits, then the ball itself
@@ -577,7 +603,7 @@ export function CodeFlow() {
         const tx = p.trail[idx * 2];
         const ty = p.trail[idx * 2 + 1];
         if (tx < 0) continue;
-        ctx.fillStyle = `rgba(154, 168, 232, ${(k / 24) * 0.5})`;
+        ctx.fillStyle = `rgba(188, 184, 247, ${(k / 24) * 0.5})`;
         ctx.fillText(k % 2 ? '1' : '0', tx, ty);
       }
       ctx.fillStyle = '#fff';
@@ -585,20 +611,32 @@ export function CodeFlow() {
       ctx.arc(p.ballX, p.ballY, p.ballR, 0, Math.PI * 2);
       ctx.fill();
 
-      // HUD top-right: top-left is the brand logo, top-center is the cpu paddle.
-      ctx.font = `13px ${mono}`;
-      ctx.textAlign = 'right';
-      ctx.fillStyle = 'rgba(200, 208, 255, 0.85)';
-      ctx.fillText(`pong  ·  you ${p.playerScore} : ${p.aiScore} cpu`, width - 18, 20);
-      ctx.fillStyle = 'rgba(154, 168, 232, 0.7)';
-      ctx.fillText(
-        coarse
-          ? p.serving ? 'tap to serve  ·  drag to move' : 'tap to speed up  ·  drag to move'
-          : p.serving ? 'click or space to serve  ·  esc to quit' : 'click to speed up  ·  esc to quit',
-        width - 18,
-        40,
-      );
+      // How to play, only while the ball waits. Cleared of digits behind it.
+      if (p.serving) {
+        const lines = coarse ? ['tap to serve', 'drag to move, tap to speed up'] : ['click or press space to serve', 'move the mouse to play, click to speed up'];
+        ctx.fillStyle = '#080b1f';
+        ctx.fillRect(width / 2 - 190, mid + 26, 380, 64);
+        ctx.font = `700 17px ${sans}`;
+        ctx.fillStyle = '#fff';
+        ctx.fillText(lines[0], width / 2, mid + 44);
+        ctx.font = `14px ${sans}`;
+        ctx.fillStyle = '#b9bbe6';
+        ctx.fillText(lines[1], width / 2, mid + 70);
+      }
+
+      // The bar: name, score. The quit button is a real button over it.
+      ctx.fillStyle = '#080b1f';
+      ctx.fillRect(0, 0, width, PONG_BAR);
+      ctx.fillStyle = 'rgba(178, 180, 226, 0.45)';
+      ctx.fillRect(0, PONG_BAR - 1, width, 1);
+      ctx.textAlign = 'left';
+      ctx.font = `800 20px ${sans}`;
+      ctx.fillStyle = '#fff';
+      ctx.fillText('pong', 16, PONG_BAR / 2);
       ctx.textAlign = 'center';
+      ctx.font = `600 15px ${mono}`;
+      ctx.fillStyle = '#dcddf7';
+      ctx.fillText(`you ${p.playerScore} : ${p.aiScore} cpu`, width / 2, PONG_BAR / 2);
     };
 
     const frame = (now: number) => {
@@ -609,7 +647,7 @@ export function CodeFlow() {
       ctx.clearRect(0, 0, width, height);
       stepParticles(dt, now);
       if (mode === 'pong') {
-        drawParticles(0.45);
+        drawParticles(0.3);
         stepPong(dt);
         drawPong();
       } else {
@@ -649,6 +687,7 @@ export function CodeFlow() {
       cancelAnimationFrame(raf);
       window.clearTimeout(resizeTimer);
       ro.disconnect();
+      window.removeEventListener('resize', resizeSoon);
       window.removeEventListener('pointermove', onPointerMove);
       window.removeEventListener('pointerdown', onPointerDown);
       window.removeEventListener('pointerup', onPointerUp);
@@ -666,7 +705,7 @@ export function CodeFlow() {
       {/* The only way out of pong used to be the Escape key, which a phone
           doesn't have. Shown by Home.css only while .landing--pong is on. */}
       <button type="button" className="pong-quit" onClick={() => exitRef.current?.()}>
-        ✕ quit pong
+        quit
       </button>
     </>
   );
