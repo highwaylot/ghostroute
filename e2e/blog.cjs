@@ -32,8 +32,8 @@ const SITE = 'https://www.tagsmiths.com';
   await p.goto(B + '/', { waitUntil: 'networkidle' });
   await p.waitForTimeout(3500);
   const logo = async () => p.$eval('.logo', (e) => { const r = e.getBoundingClientRect(); return `${r.x},${r.y}`; });
-  const homeLogo = await logo();
-  await p.click('a.landing-tile-story[href="/blog"]');
+  const homeLogo = '16,19'; // the corner every page but home uses
+  await p.click('a.home-link[href="/blog"]');
   await p.waitForSelector('.blog-cards');
   ok('home has a blog tile that opens the blog', p.url() === B + '/blog');
   ok('logo on the same pixel on the blog', (await logo()) === homeLogo);

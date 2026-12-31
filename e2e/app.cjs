@@ -15,7 +15,7 @@ const B = 'http://localhost:4173';
   for (const [w, h] of [[1366, 820], [700, 900], [390, 844]]) {
     const pg = await b.newPage({ viewport: { width: w, height: h } });
     const at = [];
-    for (const path of ['/', '/html', '/html/website', '/javascript', '/ai', '/game-design', '/reference', '/reference/html/main', '/blog', '/blog/how-to-read-error-messages']) {
+    for (const path of ['/html/website', '/javascript', '/ai', '/game-design', '/reference', '/reference/html/main', '/blog', '/blog/how-to-read-error-messages']) {
       await pg.goto(B + path, { waitUntil: 'networkidle' });
       at.push(await logoAt(pg));
     }
@@ -24,11 +24,42 @@ const B = 'http://localhost:4173';
     await pg.close();
   }
 
+  // The home page's example is live: the preview follows what is typed, as
+  // plain text, and typing "pong" in it does not start the game.
+  await p.goto(B + '/', { waitUntil: 'networkidle' });
+  await p.fill('.hx-input', '');
+  await p.type('.hx-input', 'pong <b>hi</b>');
+  ok('home example: preview shows exactly what was typed, as text', (await p.textContent('.home-example-out p')) === 'pong <b>hi</b>');
+  ok('home example: typing there does not start pong', !(await p.$('.landing--pong')));
+  await p.click('.home-tagline');
+  await p.keyboard.type('pong');
+  ok('home: typing pong on the page still starts it', !!(await p.waitForSelector('.landing--pong', { timeout: 2000 }).catch(() => null)));
+  await p.keyboard.press('Escape');
+
+  // The focus layout: chosen in settings, kept after a reload, reversible,
+  // and never touches the code being written.
+  await p.goto(B + '/html/website', { waitUntil: 'networkidle' });
+  await p.click('.cm-content');
+  await p.keyboard.type('<h1>mine</h1>');
+  const pick = async (name) => { await p.click('button[aria-label="Settings"]'); await p.click(`[aria-label="Layout"] >> text=${name}`); await p.keyboard.press('Escape'); };
+  await pick('focus');
+  ok('focus layout: on, with the code kept', !!(await p.$('.fx-route')) && (await p.textContent('.cm-content')).includes('mine'));
+  const tops = await p.$$eval('.fx-route .rail-column, .fx-route .lower, .fx-route .output-panel', (e) => e.map((x) => Math.round(x.getBoundingClientRect().top)));
+  ok('focus layout: step, editor and output side by side', tops.length === 3 && new Set(tops).size === 1, tops.join());
+  await p.click('button:text-is("Check my work")');
+  await p.waitForFunction(() => /Step 2 of/.test(document.querySelector('.fx-progress').textContent), null, { timeout: 3000 });
+  await p.click('.fx-step >> nth=0');
+  ok('focus layout: checking moves on, and a finished step can be reopened', /Step 1 of/.test(await p.textContent('.fx-progress')));
+  await p.reload({ waitUntil: 'networkidle' });
+  ok('focus layout: kept after a reload', !!(await p.waitForSelector('.fx-route', { timeout: 3000 }).catch(() => null)));
+  await pick('classic');
+  ok('classic layout: one click back', !(await p.$('.app-focus')) && !!(await p.$('.track')) && (await p.textContent('.cm-content')).includes('mine'));
+
   // Page transitions still run, fading through navy, with the logo pinned.
   await p.goto(B + '/', { waitUntil: 'networkidle' }); await p.waitForTimeout(3500);
   const cdp = await ctx.newCDPSession(p);
   await cdp.send('Animation.enable'); await cdp.send('Animation.setPlaybackRate', { playbackRate: 0.05 });
-  await p.click('a.landing-tile-story[href="/reference"]');
+  await p.click('a.home-link[href="/reference"]');
   await p.waitForFunction(() => document.getAnimations().some((a) => /view-transition/.test(a.effect.pseudoElement || '')));
   const anims = await p.evaluate(() => document.getAnimations().map((a) => `${a.effect.pseudoElement}:${a.animationName}`).join(' '));
   ok('home → reference: view transition fades through, logo not animated', /vt-fade-out/.test(anims) && /vt-settle-in/.test(anims) && !/site-logo/.test(anims), anims);
@@ -77,11 +108,13 @@ const B = 'http://localhost:4173';
   }
   ok('a share link opens the shared code on 8 of 8 loads', shareHits === 8, `${shareHits}/8`);
   await p.goto(shareUrl, { waitUntil: 'networkidle' });
-  ok('the share payload is taken out of the address after it loads', !p.url().includes('#share='));
+  // The network can go quiet just before the app draws, so these two wait.
+  const cleared = await p.waitForFunction(() => !location.hash.includes('share='), null, { timeout: 5000 }).then(() => true, () => false);
+  ok('the share payload is taken out of the address after it loads', cleared);
 
   // Reloading a deep address straight from the server works (app shell).
   await p.goto(B + '/css/website/nest', { waitUntil: 'networkidle' });
-  ok('/css/website/nest loads directly into the CSS Nest', !!(await p.$('.nest-page-title')) && /CSS/.test(await p.title()));
+  ok('/css/website/nest loads directly into the CSS Nest', !!(await p.waitForSelector('.nest-page-title', { timeout: 5000 }).catch(() => null)) && /CSS/.test(await p.title()));
   await p.goto(B + '/css', { waitUntil: 'networkidle' });
   ok('/css redirects to /css/website', p.url() === B + '/css/website');
 

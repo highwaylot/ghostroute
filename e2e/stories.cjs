@@ -10,17 +10,17 @@ const B = 'http://localhost:4173';
 
   // home: tiles, preload, transition into /ai
   await p.goto(B + '/', { waitUntil: 'networkidle' });
-  ok('home has ai, game design, reference and blog tiles', (await p.$$eval('.landing-tile-story', (t) => t.map((x) => x.getAttribute('href')).join(','))) === '/ai,/game-design,/reference,/blog');
+  ok('home has ai, game design, reference and blog tiles', (await p.$$eval('.home-link', (t) => t.map((x) => x.getAttribute('href')).join(','))) === '/ai,/game-design,/reference,/blog');
   ok('home does not load the story chunk before the page has loaded', !reqs.slice(0, 5).some((u) => /Story-/.test(u)));
   await p.waitForTimeout(3500);
   ok('home preloads the story chunk in the background', reqs.some((u) => /Story-.*\.js/.test(u)));
-  const logoHome = await p.$eval('.logo', (e) => { const r = e.getBoundingClientRect(); return `${r.x},${r.y}`; });
-  const t0 = Date.now(); await p.click('a.landing-tile-story[href="/ai"]'); await p.waitForSelector('.story-h1'); const dt = Date.now() - t0;
+  const logoHome = '16,19'; // the corner every page but home uses
+  const t0 = Date.now(); await p.click('a.home-link[href="/ai"]'); await p.waitForSelector('.story-h1'); const dt = Date.now() - t0;
   ok('opening ai after preload is near-instant', dt < 500, `${dt}ms`);
   await p.waitForTimeout(500);
   ok('no "loading" fallback ever shown', !(await p.$('.route-loading')));
   const logoAi = await p.$eval('.logo', (e) => { const r = e.getBoundingClientRect(); return `${r.x},${r.y}`; });
-  ok('logo on the same pixel on home and /ai (pinned through the transition)', logoHome === logoAi, `${logoHome} | ${logoAi}`);
+  ok('logo in its usual corner on /ai', logoHome === logoAi, `${logoHome} | ${logoAi}`);
   ok('/ai title and canonical', (await p.title()).startsWith('History of AI') && (await p.$eval('link[rel=canonical]', (l) => l.href)) === 'https://www.tagsmiths.com/ai');
   ok('/ai has 10 eras, each with entries', (await p.$$eval('.story-era', (s) => s.length)) === 10 && (await p.$$eval('.story-era', (s) => s.every((x) => x.querySelectorAll('.story-entry').length >= 3))));
   ok('one h1, era h2s', (await p.$$eval('h1', (h) => h.length)) === 1 && (await p.$$eval('.story-era h2', (h) => h.length)) === 10);
@@ -107,7 +107,7 @@ const B = 'http://localhost:4173';
   const ph = await b.newPage({ viewport: { width: 390, height: 844 } });
   ph.on('pageerror', (e) => errors.push('phone: ' + e.message));
   await ph.goto(B + '/', { waitUntil: 'networkidle' });
-  const lh = await ph.$eval('.logo', (e) => { const r = e.getBoundingClientRect(); return `${r.x},${r.y}`; });
+  const lh = '12,17';
   await ph.goto(B + '/game-design', { waitUntil: 'networkidle' });
   ok('phone: logo on the same pixel', (await ph.$eval('.logo', (e) => { const r = e.getBoundingClientRect(); return `${r.x},${r.y}`; })) === lh);
   ok('phone: no sideways scroll', (await ph.evaluate(() => document.documentElement.scrollWidth)) <= 390);

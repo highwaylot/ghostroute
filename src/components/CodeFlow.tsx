@@ -321,6 +321,8 @@ export function CodeFlow() {
         if (pong.serving) serve();
         return;
       }
+      // Typing in a field is writing, not the shortcut.
+      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
       if (e.key.length !== 1) return;
       keyBuf = (keyBuf + e.key.toLowerCase()).slice(-4);
       if (keyBuf === 'pong') {

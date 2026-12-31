@@ -9,7 +9,7 @@ export function SiteFooter() {
         <a href="https://fenwickvale.com" rel="noopener">
           Fenwick &amp; Vale
         </a>
-        . No accounts, no cookies, no analytics. Your work is saved only in this browser.
+        . No accounts, no cookies, no analytics. Your work stays in this browser.
       </p>
     </footer>
   );

@@ -90,7 +90,12 @@ export function GhostTip({ steps, current, code, assist, onAdvance, onReset, onS
             "Target: padding — ..." reads wrong, worse when the `why` text
             then explains what a selector "targets" in the same sentence. */}
         <p className="target">
-          <code>{step.tag}</code> — {step.why}
+          <code>
+            {/* Tags are marked so the focus layout can color them. */}
+            {step.tag.split(/(<[^>]*>)/).map((part, i) => (i % 2 ? <span key={i} className="tag">{part}</span> : part))}
+          </code>
+          <span className="target-dash"> — </span>
+          {step.why}
         </p>
         {hint && (
           <p className={`hint ${justFailed ? 'flash' : ''}`}>{hint}</p>

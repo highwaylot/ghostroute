@@ -21,7 +21,10 @@ export function ChapterIntro({ chapters, steps, current }: Props) {
   return (
     <div className="chapter-intro">
       <span className="chapter-eyebrow">
-        chapter {chapterNumber} of {chapters.length} — {chapter.title}
+        <span className="chapter-count">
+          chapter {chapterNumber} of {chapters.length} —{' '}
+        </span>
+        <span className="chapter-title">{chapter.title}</span>
       </span>
       <p className="chapter-blurb">{chapter.blurb}</p>
     </div>

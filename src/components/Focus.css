@@ -1,0 +1,390 @@
+/* The "focus" layout, chosen in settings. Everything here is scoped to
+   .app-focus, so the classic layout is untouched when it is off.
+   .app-focus .fx-route is the step / editor / output grid on the route tab. */
+
+.app-focus {
+  --blue: #5646c0;
+  --blue-bright: #6b5bd6;
+  --link: #5646c0;
+  --fx-hover: #47389f;
+  --fx-on-accent: #fff;
+  --lavender: #bcb8f7;
+  background: var(--bg);
+}
+
+:root[data-theme='dark'] .app-focus {
+  --navy: #13162b;
+  --bg: #080b1f;
+  --panel: #13162b;
+  --surface: #13162b;
+  --line: rgba(178, 180, 226, 0.36);
+  --ink: #eeeffc;
+  --ink-dim: #b9bbe6;
+  --blue: #bcb8f7;
+  --blue-bright: #d0cdfb;
+  --link: #bcb8f7;
+  --fx-hover: #d0cdfb;
+  --fx-on-accent: #0a0d22;
+}
+
+/* The bar and the step panel are page-colored; only the edges draw them. */
+:root[data-theme='dark'] .app-focus .topbar,
+:root[data-theme='dark'] .app-focus .fx-route .rail-column {
+  background: var(--bg);
+}
+
+/* The logo keeps its own blue. */
+.app-focus .brand-row {
+  --blue: #3b63e8;
+  --blue-bright: #5478f0;
+}
+
+/* The editor sits on the page color. */
+:root[data-theme='dark'] .app-focus .cm-editor,
+:root[data-theme='dark'] .app-focus .cm-editor .cm-gutters {
+  background-color: var(--bg);
+}
+
+/* Text on the accent color */
+.app-focus .btn-primary,
+.app-focus .assist-btn.active,
+.app-focus .settings-seg-btn.active,
+.app-focus .topbar-action.active,
+.app-focus .key-cat.active,
+.app-focus .nest-spine-tabs button.active,
+.app-focus .nest-chapter-item.active,
+.app-focus .nest-chapter-item.active *,
+.app-focus .myprojects-item.active,
+.app-focus .myprojects-item.active *,
+.app-focus .tier-card.active,
+.app-focus .tier-card.active .tier-card-title,
+.app-focus .tier-card.active .tier-card-snip,
+.app-focus .skip-link {
+  color: var(--fx-on-accent);
+}
+
+:root[data-theme='dark'] .app-focus .tier-card.active .tier-card-snip {
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.app-focus .btn-primary:hover:not(:disabled) {
+  background: var(--fx-hover);
+  border-color: var(--fx-hover);
+}
+
+/* Top bar: the current tab is underlined instead of filled */
+.app-focus .topbar {
+  border-bottom-color: rgba(178, 180, 226, 0.36);
+}
+
+.app-focus .tab {
+  color: #dcddf7;
+  border-radius: 0;
+}
+
+.app-focus .tab:hover {
+  background: none;
+  color: var(--lavender);
+}
+
+.app-focus .tab.active {
+  background: none;
+  color: var(--lavender);
+  box-shadow: inset 0 -2px 0 var(--lavender);
+}
+
+.app-focus .topbar-action:not(.active) {
+  background: transparent;
+  border-color: rgba(178, 180, 226, 0.45);
+}
+
+.app-focus .topbar-action:not(.active):hover {
+  border-color: var(--lavender);
+}
+
+/* Where you are */
+.fx-progress-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 16px;
+  font-size: 15px;
+  color: var(--ink);
+}
+
+.fx-progress-head b {
+  color: var(--link);
+}
+
+.fx-progress-head > :last-child {
+  color: var(--ink-dim);
+}
+
+.fx-steps {
+  list-style: none;
+  display: flex;
+  gap: 3px;
+  margin: 4px 0 0;
+  padding: 0;
+}
+
+.fx-steps li {
+  flex: 1;
+  min-width: 0;
+}
+
+.fx-steps .fx-new-chapter {
+  margin-left: 6px;
+}
+
+/* 24px tall to press, 8px tall to look at */
+.fx-step {
+  display: block;
+  width: 100%;
+  height: 24px;
+  padding: 8px 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.fx-step:disabled {
+  cursor: default;
+}
+
+.fx-step::before {
+  content: '';
+  display: block;
+  height: 8px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  transition: background-color 0.15s ease;
+}
+
+.fx-step.reached::before {
+  background: var(--blue);
+  border-color: var(--blue);
+}
+
+.fx-step.reached:hover::before {
+  background: var(--fx-hover);
+}
+
+/* The step: one panel with the assistance control at its foot */
+.app-focus .fx-route .rail-column {
+  gap: 0;
+  position: static;
+  background: var(--navy);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: #fff;
+}
+
+.app-focus .fx-route .instructions-rail {
+  flex: 1;
+  background: none;
+  padding: 24px 24px 20px;
+}
+
+.app-focus .fx-route .track,
+.app-focus .fx-route .rail-window-label,
+.app-focus .fx-route .chapter-count,
+.app-focus .fx-route .target-dash,
+.app-focus .fx-route .assist-label,
+.app-focus .fx-route .assist-panel-icon {
+  display: none;
+}
+
+.app-focus .fx-route .rail-window {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.app-focus .fx-route .chapter-eyebrow {
+  font-family: var(--sans);
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  text-transform: none;
+  color: #fff;
+}
+
+.app-focus .fx-route .chapter-title {
+  display: inline-block;
+}
+
+.app-focus .fx-route .chapter-title::first-letter {
+  text-transform: uppercase;
+}
+
+.app-focus .fx-route .ghost-tip .txt {
+  font-size: 15px;
+}
+
+.app-focus .fx-route .target > code {
+  display: block;
+  margin: 18px 0 16px;
+  padding: 14px 16px;
+  border: 1px solid rgba(178, 180, 226, 0.45);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.045);
+  font-size: 16px;
+  color: #cfc6fb;
+  overflow-wrap: anywhere;
+}
+
+.app-focus .fx-route .target > code .tag {
+  color: #b9dfac;
+}
+
+.app-focus .fx-route .ghost-tip-actions {
+  justify-content: space-between;
+}
+
+.app-focus .fx-route .ghost-tip-actions .btn {
+  font-size: 14px;
+  padding: 11px 16px;
+}
+
+.app-focus .fx-route .ghost-tip-actions .btn-secondary {
+  background: none;
+  border-color: transparent;
+  flex: 0 0 auto;
+  padding-inline: 0;
+  color: #cfd1f3;
+}
+
+.app-focus .fx-route .ghost-tip-actions .btn-secondary:hover {
+  text-decoration: underline;
+}
+
+.app-focus .fx-route .assist-panel {
+  margin: 0 24px;
+  padding: 18px 0 22px;
+  background: none;
+  border: 0;
+  border-top: 1px solid rgba(178, 180, 226, 0.36);
+  border-radius: 0;
+}
+
+.app-focus .fx-route .assist-panel-title,
+.app-focus .fx-route .assist-control.large .assist-desc {
+  color: #fff;
+}
+
+.app-focus .fx-route .assist-btn:not(.active) {
+  background: none;
+  border-color: rgba(178, 180, 226, 0.45);
+  color: #dcddf7;
+}
+
+/* Editor and output */
+.app-focus .fx-route .editor-panel-bar {
+  height: 46px;
+  padding: 0 16px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--link);
+  flex-wrap: nowrap;
+}
+
+.fx-file {
+  font-weight: 400;
+  color: var(--ink-dim);
+}
+
+.app-focus .fx-route .lower {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.app-focus .fx-route .code-panel {
+  flex: 1 1 320px;
+  border: 0;
+  border-radius: 0;
+}
+
+.app-focus .fx-route .code-panel .editor-panel-body {
+  position: relative;
+}
+
+.app-focus .fx-route .code-editor-wrap {
+  position: absolute;
+  inset: 0;
+}
+
+.fx-stats {
+  margin: 0;
+  padding: 12px 16px;
+  border-top: 1px solid var(--line);
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--ink-dim);
+}
+
+.fx-stats .err {
+  color: var(--error);
+}
+
+/* The output's buttons sit in its title bar, clear of the page below */
+.app-focus .fx-route .output-panel {
+  position: relative;
+  min-height: 300px;
+}
+
+.app-focus .fx-route .output-panel .preview-frame-wrap {
+  position: static;
+}
+
+.app-focus .fx-route .preview-frame-actions {
+  top: 0;
+  right: 10px;
+  height: 46px;
+}
+
+.app-focus .fx-route .preview-frame-actions .btn {
+  background: none;
+  border-color: transparent;
+  color: var(--ink);
+}
+
+.app-focus .fx-route .preview-frame-actions .btn:hover {
+  background: var(--line);
+}
+
+.app-focus .fx-route .preview-blocked-banner {
+  top: 46px;
+}
+
+/* Wide screens: three columns that fill the window, details underneath */
+@media (min-width: 1100px) {
+  .app-focus .fx-route {
+    grid-template-columns: minmax(300px, 1fr) minmax(0, 1.4fr) minmax(0, 1.5fr);
+    grid-template-rows: minmax(max(460px, calc(100svh - 176px)), auto) auto;
+    gap: 18px;
+    align-items: stretch;
+  }
+  .app-focus .fx-route .workspace-main {
+    display: contents;
+  }
+  .app-focus .fx-route .output-panel {
+    height: auto;
+  }
+  .app-focus .fx-route .output-panel iframe {
+    position: absolute;
+    inset: 46px 0 0;
+    height: calc(100% - 46px);
+  }
+  .app-focus .fx-route .diagnostics-panel {
+    grid-column: 1 / -1;
+  }
+}

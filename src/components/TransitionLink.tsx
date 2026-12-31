@@ -38,11 +38,14 @@ export async function navigateWithTransition(navigate: (to: string) => void, to:
   // the two pages fade through navy, so the white wordmark never sits on a
   // light background mid-fade.
   const root = document.documentElement;
+  // Set before the old page is captured (see .logo-unpinned in index.css).
+  const ownBar = (path: string) => path === '/' || path === '/html';
+  if (ownBar(to) || ownBar(window.location.pathname)) root.classList.add('logo-unpinned');
   const transition = start.call(document, () => {
     root.classList.add('page-transition');
     flushSync(() => navigate(to));
   });
-  void transition.finished.finally(() => root.classList.remove('page-transition'));
+  void transition.finished.finally(() => root.classList.remove('page-transition', 'logo-unpinned'));
 }
 
 // A drop-in for <Link> between the landing pages and the workspace. Keeps a

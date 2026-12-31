@@ -1,0 +1,623 @@
+/* The home page. One column with hairline rules between its sections; the
+   drifting digits keep to the margins on either side. Always dark. */
+
+.home {
+  --home-bg: #080b1f;
+  --home-panel: #13162b;
+  --home-line: rgba(178, 180, 226, 0.45);
+  --home-soft: #b9bbe6;
+  --lavender: #bcb8f7;
+  --sand: #f3dca2;
+  --sage: #b9dfac;
+  background: var(--home-bg);
+  padding: 0;
+}
+
+html:has(.home),
+html:has(.home) body,
+html:has(.home) #root {
+  background: #080b1f;
+}
+
+.home .landing-inner {
+  width: 84%;
+  max-width: 1240px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+/* Digits show only beside the column. Pong needs the whole canvas. */
+.home:not(.landing--pong) .code-flow {
+  mask-image: linear-gradient(to right, #000 calc(50% - min(42%, 620px) - 48px), transparent calc(50% - min(42%, 620px) - 16px), transparent calc(50% + min(42%, 620px) + 16px), #000 calc(50% + min(42%, 620px) + 48px));
+}
+
+.home a:not(.site-footer a) {
+  text-decoration: none;
+}
+
+.home h2 {
+  margin: 0;
+  font-size: clamp(26px, 2.3vw, 38px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  color: #fff;
+}
+
+.home-arrow {
+  width: 1.05em;
+  height: 0.7em;
+  flex-shrink: 0;
+  transition: transform 0.15s ease;
+}
+
+a:hover > .home-arrow {
+  transform: translateX(3px);
+}
+
+/* Bar */
+.home-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: clamp(56px, 4.3vw, 71px);
+  border-bottom: 1px solid var(--home-line);
+}
+
+.home-brand {
+  padding: 8px 0;
+}
+
+.home-brand .wordmark {
+  font-size: clamp(18px, 1.55vw, 26px);
+  letter-spacing: -0.02em;
+}
+
+.home-brand svg {
+  width: clamp(20px, 1.6vw, 27px);
+  height: auto;
+}
+
+.home-nav {
+  display: flex;
+  gap: clamp(18px, 2.5vw, 42px);
+}
+
+.home-nav a {
+  font-size: clamp(15px, 1.3vw, 21px);
+  font-weight: 500;
+  color: #e9eafc;
+  padding: 8px 0;
+}
+
+.home-nav a:hover {
+  color: var(--lavender);
+}
+
+/* Intro */
+.home-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.52fr);
+  gap: 5%;
+  align-items: center;
+  padding: clamp(18px, 1.2vw, 20px) 0 clamp(28px, 2.5vw, 42px);
+}
+
+.home .landing-hero {
+  font-size: clamp(88px, 10.4vw, 172px);
+  line-height: 0.86;
+  letter-spacing: -0.045em;
+  margin: 0 0 clamp(8px, 0.3vw, 8px) -0.035em;
+}
+
+.home-tagline {
+  margin: 0 0 clamp(6px, 0.45vw, 8px);
+  font-size: clamp(27px, 2.65vw, 44px);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.12;
+  color: var(--lavender);
+}
+
+.home-offer {
+  margin: 0 0 clamp(16px, 1.3vw, 22px);
+  max-width: 26em;
+  font-size: clamp(16px, 1.32vw, 22px);
+  line-height: 1.38;
+  color: var(--home-soft);
+  text-wrap: pretty;
+}
+
+.home-start {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7em;
+  padding: 0.45em 1.05em;
+  border-radius: 8px;
+  background: var(--lavender);
+  color: #0a0d22;
+  font-size: clamp(17px, 1.45vw, 24px);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  transition: background-color 0.15s ease;
+}
+
+.home-start:hover {
+  background: #d0cdfb;
+}
+
+/* Example window */
+.home-example {
+  margin: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  border: 1px solid var(--home-line);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--home-panel);
+  font-family: var(--mono);
+  font-size: clamp(13px, 1.2vw, 20px);
+}
+
+.home-example-label {
+  display: block;
+  padding: 0.65em 1.15em;
+  font-weight: 600;
+  font-size: 0.92em;
+  color: #dcddf7;
+  border-bottom: 1px solid var(--home-line);
+}
+
+.home-example-code ol {
+  list-style: none;
+  counter-reset: line;
+  margin: 0;
+  padding: 0.75em 0 1.2em;
+  overflow-x: auto;
+}
+
+.home-example-code li {
+  counter-increment: line;
+  display: flex;
+  min-width: max-content;
+  padding-right: 0.6em;
+  line-height: 1.45;
+  white-space: pre;
+}
+
+.home-example-code li::before {
+  content: counter(line);
+  flex-shrink: 0;
+  width: 1.95em;
+  margin-right: 1.3em;
+  text-align: right;
+  color: #8a8db5;
+}
+
+.home-example code {
+  font: inherit;
+}
+
+.hx-tag {
+  color: var(--sand);
+}
+
+.hx-title {
+  color: #cdb8f5;
+}
+
+.home-example-hint {
+  float: right;
+  font-weight: 400;
+  color: var(--sage);
+}
+
+/* The editable line: a quiet highlight, a dotted underline to show it can
+   be changed, and the site's usual ring on focus. */
+.hx-live {
+  background: rgba(185, 223, 172, 0.07);
+}
+
+.hx-input {
+  box-sizing: content-box;
+  min-width: 1ch;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px dashed var(--sage);
+  border-radius: 0;
+  background: transparent;
+  color: var(--sage);
+  caret-color: #fff;
+  font: inherit;
+  line-height: 1.25;
+}
+
+.hx-input:focus-visible {
+  outline: none;
+  border-bottom: 1px solid #fff;
+  background: rgba(185, 223, 172, 0.16);
+}
+
+.home-example-out {
+  display: flex;
+  flex-direction: column;
+  border-left: 1px solid var(--home-line);
+}
+
+.home-example-out p {
+  flex: 1;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  padding: 1em;
+  background: #fff8ee;
+  color: #10132a;
+  font-size: clamp(16px, 1.65vw, 27px);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+/* Courses */
+.home-learn {
+  border-top: 1px solid var(--home-line);
+  padding: clamp(16px, 1.05vw, 18px) 0 clamp(26px, 2.35vw, 39px);
+  scroll-margin-top: 8px;
+}
+
+.home-cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(12px, 1.5vw, 25px);
+  margin-top: clamp(12px, 1vw, 16px);
+}
+
+.home-card {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(18px, 1.35vw, 23px) clamp(16px, 1.9vw, 32px) clamp(20px, 1.5vw, 26px);
+  border: 1px solid var(--home-line);
+  border-radius: 10px;
+  background: var(--home-panel);
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.home-card:hover {
+  border-color: var(--lavender);
+  background: #1a1e38;
+}
+
+.home-card-icon {
+  width: clamp(36px, 2.8vw, 46px);
+  aspect-ratio: 40 / 32;
+  color: var(--sand);
+}
+
+.home-card-css .home-card-icon {
+  color: var(--lavender);
+}
+
+.home-card-security .home-card-icon {
+  color: var(--sage);
+}
+
+.home-card-title {
+  margin-top: 0.3em;
+  font-size: clamp(21px, 2.05vw, 34px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  color: #fff;
+}
+
+.home-card-sub {
+  font-size: clamp(14px, 1.2vw, 20px);
+  line-height: 1.4;
+  color: var(--home-soft);
+}
+
+/* Explore */
+.home-explore {
+  display: flex;
+  align-items: center;
+  gap: clamp(28px, 4vw, 68px);
+  border-block: 1px solid var(--home-line);
+  padding: clamp(14px, 1.3vw, 22px) 0;
+}
+
+.home-explore ul {
+  list-style: none;
+  display: flex;
+  margin: 0;
+  padding: 0;
+}
+
+.home-explore li + li {
+  border-left: 1px solid var(--home-line);
+  margin-left: clamp(18px, 2.35vw, 39px);
+  padding-left: clamp(18px, 2.35vw, 39px);
+}
+
+.home-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65em;
+  padding: 4px 0;
+  font-size: clamp(15px, 1.32vw, 22px);
+  font-weight: 500;
+  color: #e3e4fa;
+}
+
+.home-link:hover {
+  color: var(--lavender);
+}
+
+.home .site-footer {
+  position: static;
+  padding: clamp(20px, 1.6vw, 28px) 0 clamp(24px, 3vw, 48px);
+  font-size: clamp(13px, 1vw, 16px);
+  color: var(--home-soft);
+}
+
+.home .site-footer p {
+  max-width: none;
+}
+
+/* The HTML course chooser (/html) */
+.hub-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  margin: clamp(14px, 1.2vw, 20px) 0 clamp(14px, 1.3vw, 22px);
+  padding: 4px 0;
+  font-size: clamp(16px, 1.4vw, 23px);
+  font-weight: 700;
+  color: #d3d1fa;
+}
+
+.hub-back .home-arrow {
+  transform: scaleX(-1);
+}
+
+.hub-back:hover > .home-arrow {
+  transform: translateX(-3px) scaleX(-1);
+}
+
+.hub .landing-eyebrow {
+  margin: 0 0 4px;
+  font-size: clamp(14px, 1.3vw, 21px);
+  color: #d3d1fa;
+}
+
+.home .hub-title {
+  font-size: clamp(40px, 5.6vw, 92px);
+  line-height: 1;
+  margin: 0 0 clamp(8px, 0.9vw, 14px) -0.03em;
+}
+
+.hub-sub {
+  margin: 0 0 clamp(20px, 1.9vw, 32px);
+  font-size: clamp(18px, 1.95vw, 32px);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  color: #cfcdf9;
+}
+
+.hub-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(14px, 1.4vw, 23px);
+  padding-bottom: clamp(26px, 2.35vw, 39px);
+  border-bottom: 1px solid var(--home-line);
+}
+
+.hub-card {
+  padding: clamp(16px, 1.6vw, 27px) clamp(18px, 2.6vw, 43px);
+}
+
+/* The pictures scale with their card, so their text is sized in cqw. */
+.hub-stage {
+  container-type: inline-size;
+  height: clamp(190px, 15.6vw, 264px);
+  display: grid;
+  justify-items: center;
+}
+
+.hub-pic {
+  height: 100%;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #f8f1e4;
+  color: #10132a;
+  font-size: clamp(8px, 2.25cqw, 11.9px);
+  line-height: 1.35;
+}
+
+.hub-pic p,
+.hub-pic ul {
+  margin: 0.4em 0 0;
+}
+
+.hub-pic ul {
+  padding-left: 1.3em;
+}
+
+.hub-pic b {
+  font-weight: 800;
+  font-size: 1.2em;
+}
+
+.hub-pic strong {
+  display: block;
+  font-size: 2em;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.hub-pic-bar {
+  display: flex;
+  align-items: center;
+  gap: 1.5em;
+  padding: 0.8em 0;
+  border-bottom: 1px solid #4a4c5e;
+}
+
+.hub-pic-site {
+  width: min(100%, 480px);
+  padding: 0 2.4em;
+}
+
+.hub-pic-site .hub-pic-bar b {
+  margin-right: auto;
+}
+
+.hub-pic-hero {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 1.5em;
+  align-items: center;
+  padding: 1.5em 0;
+  border-bottom: 1px solid #4a4c5e;
+}
+
+.hub-pic-hero svg {
+  width: 100%;
+  border-radius: 4px;
+}
+
+.hub-pic-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding-top: 1.2em;
+}
+
+.hub-pic-cols > div + div {
+  border-left: 1px solid #4a4c5e;
+  padding-left: 2em;
+}
+
+.hub-pic-email {
+  width: min(82%, 326px);
+  text-align: center;
+}
+
+.hub-pic-email .hub-pic-bar {
+  padding-inline: 1.3em;
+  margin-bottom: 1.4em;
+}
+
+.hub-pic-email .hub-pic-bar b {
+  font-size: 1em;
+}
+
+.hub-pic-email strong {
+  margin-top: 0.8em;
+}
+
+.hub-pic-email p {
+  max-width: 17em;
+  margin: 0.9em auto 1.3em;
+}
+
+.hub-pic-email i {
+  display: inline-block;
+  padding: 0.6em 1.4em;
+  border-radius: 5px;
+  background: var(--lavender);
+  font-style: normal;
+  font-weight: 800;
+  font-size: 1.1em;
+}
+
+.hub-card .home-card-title {
+  margin-top: 0.5em;
+}
+
+.hub-begin {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7em;
+  margin-top: auto;
+  padding-top: 0.9em;
+  font-size: clamp(16px, 1.4vw, 23px);
+  font-weight: 700;
+  color: #d3d1fa;
+}
+
+.hub-card:hover .hub-begin .home-arrow {
+  transform: translateX(3px);
+}
+
+/* Tablets and phones: the example goes under the offer. */
+@media (max-width: 900px) {
+  .home .landing-inner {
+    width: auto;
+    margin: 0 20px;
+  }
+  .home:not(.landing--pong) .code-flow {
+    /* No margins here, so digits keep to a strip under the footer. */
+    mask-image: linear-gradient(to bottom, transparent calc(100% - 88px), #000 calc(100% - 64px));
+  }
+  .home .site-footer {
+    padding-bottom: 100px;
+  }
+  .home-intro {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+  .home-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .hub-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hub-stage {
+    height: 210px;
+  }
+  .hub-pic {
+    font-size: clamp(8px, 2.7cqw, 12px);
+  }
+  .home-explore {
+    display: block;
+  }
+  .home-explore ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: 8px;
+  }
+  .home-explore li + li {
+    border: 0;
+    margin: 0;
+    padding: 0;
+  }
+  .home-link {
+    padding: 10px 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .home-example {
+    grid-template-columns: minmax(0, 1fr);
+    /* 16px, so an iPhone does not zoom when the line is tapped. */
+    font-size: 16px;
+  }
+  .home-example-code li::before {
+    width: 1.6em;
+    margin-right: 0.8em;
+  }
+  .home-example-out p {
+    min-height: 1.4em;
+  }
+  .home-example-out {
+    border-left: 0;
+    border-top: 1px solid var(--home-line);
+  }
+  .home-example-out p {
+    padding: 18px;
+  }
+}

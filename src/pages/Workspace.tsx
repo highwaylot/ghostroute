@@ -28,6 +28,9 @@ import { EMAIL_KEY_INDEX, EMAIL_KEY_CATEGORIES, getEmailNestEntry } from '../dat
 import { PreviewFrame } from '../components/PreviewFrame';
 import { Logo } from '../components/Logo';
 import { STEPS } from '../data/steps';
+import { useLayout } from '../lib/layout';
+import { RouteProgress } from '../components/RouteProgress';
+import '../components/Focus.css';
 import { CHAPTERS } from '../data/chapters';
 import { CSS_STEPS, CSS_STARTER } from '../data/cssSteps';
 import { CSS_CHAPTERS } from '../data/cssChapters';
@@ -248,6 +251,14 @@ function loadSavedAssist(): AssistLevel {
   }
 }
 
+// Shown at the top of the focus layout.
+const COURSE_PATH: Record<Track, [string, string]> = {
+  html: ['HTML', 'Website'],
+  css: ['CSS', 'Website'],
+  email: ['HTML', 'Email template'],
+  security: ['Security', 'Web'],
+};
+
 export default function Workspace() {
   const { mode: modeParam, sub: subParam } = useParams<{ mode?: string; sub?: string }>();
   const navigate = useNavigate();
@@ -298,6 +309,7 @@ export default function Workspace() {
   }, [track]);
   const [keyOpen, setKeyOpen] = useState(false);
   const { theme, toggleTheme } = useTheme();
+  const focus = useLayout() === 'focus';
   const [flash, triggerFlash] = useSuccessFlash();
   const [puzzlesSolved, setPuzzlesSolved] = useState(0);
   const [projectsDone, setProjectsDone] = useState(0);
@@ -415,7 +427,7 @@ export default function Workspace() {
         : "Route complete — you've written a full page: structure, text, lists, links, media, grouping, and semantic layout. That's real, usable HTML. Try solve this code to test what stuck and build a page from scratch, or the sandbox to build freely.";
 
   return (
-    <div className="app">
+    <div className={`app ${focus ? 'app-focus' : ''}`}>
       <a className="skip-link" href="#workspace-main">
         Skip to the lesson
       </a>
@@ -485,7 +497,9 @@ export default function Workspace() {
           {/* The Nest renders its own h1 (the entry being read). */}
           {mode !== 'nest' && <h1 className="sr-only">{pageHeading}</h1>}
           {mode === 'route' && (
-            <div className="workspace-grid">
+            <>
+            {focus && <RouteProgress course={COURSE_PATH[track]} steps={steps} chapters={chapters} current={current} onSelect={setCurrent} />}
+            <div className={`workspace-grid ${focus ? 'fx-route' : ''}`}>
               <InstructionsRail
                 steps={steps}
                 chapters={chapters}
@@ -503,21 +517,23 @@ export default function Workspace() {
               <div className="workspace-main">
                 <div className="lower">
                   <EditorPanel
-                    label="active coding window"
+                    label={focus ? COURSE_PATH[track][0] : 'active coding window'}
+                    actions={focus ? <span className="fx-file">{track === 'email' ? 'email.html' : 'index.html'}</span> : undefined}
                     className={`code-panel ${flash ? 'flash-success' : ''}`}
                   >
                     <CodeEditor value={code} onChange={setCode} label={`${trackName} route code editor`} />
                   </EditorPanel>
-                  <StatsPanel code={code} stepLabel={stepLabel} />
+                  <StatsPanel code={code} stepLabel={stepLabel} inline={focus} />
                 </div>
 
-                <EditorPanel label="output" className="output-panel">
+                <EditorPanel label={focus ? 'Output' : 'output'} className="output-panel">
                   <PreviewFrame code={code} title="preview" />
                 </EditorPanel>
 
                 <DiagnosticsPanel code={code} context="route" />
               </div>
             </div>
+            </>
           )}
 
           {mode === 'solve' && (!trackPuzzles || !trackProjects) && (

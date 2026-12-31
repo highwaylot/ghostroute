@@ -32,7 +32,7 @@ const B = 'http://localhost:4173';
   ok('preview: a review button and a notes button show', (await p.$$('.review-bar .review-btn')).length === 2);
 
   // Without review on, the site works normally.
-  await p.click('a.landing-tile[href="/html"]');
+  await p.click('a.home-card[href="/html"]');
   await p.waitForSelector('.landing-eyebrow');
   ok('preview: links still work with review off', p.url() === B + '/html');
   await p.goBack();
@@ -43,9 +43,9 @@ const B = 'http://localhost:4173';
   ok('review on: the button says so', /reviewing/.test(await p.textContent('.review-bar .review-btn >> nth=0')));
   await p.hover('.landing-hero');
   ok('review on: the hovered element is outlined', await p.$eval('.landing-hero', (e) => e.classList.contains('review-hover')));
-  await p.hover('a.landing-tile[href="/html"] .landing-tile-label');
-  ok('review on: hovering the word in a link outlines the whole link', await p.$eval('a.landing-tile[href="/html"]', (e) => e.classList.contains('review-hover')));
-  await p.click('a.landing-tile[href="/html"]');
+  await p.hover('a.home-card[href="/html"] .home-card-title');
+  ok('review on: hovering the word in a link outlines the whole link', await p.$eval('a.home-card[href="/html"]', (e) => e.classList.contains('review-hover')));
+  await p.click('a.home-card[href="/html"]');
   ok('review on: tapping a link does not follow it', p.url() === B + '/');
   ok('review on: a note box opens naming the element', /<a>/.test(await p.textContent('.review-draft .review-target')));
   await p.fill('.review-draft textarea', 'Make this tile bigger');

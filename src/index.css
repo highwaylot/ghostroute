@@ -124,8 +124,6 @@ button {
    on the last one. Browsers without it wrap as before. */
 h1,
 h2,
-.landing-mission,
-.landing-what,
 .site-footer p {
   text-wrap: balance;
 }
@@ -168,6 +166,14 @@ h2,
    workspace is loaded on demand, keeping them there meant the landing
    showed a thin blue wordmark that snapped to bold white the moment the
    workspace stylesheet arrived. */
+/* The home page and /html set the name in line with their column, not in the corner. The
+   logo is not pinned going to or from it, so it fades with the page rather
+   than sliding or jumping across. */
+html.logo-unpinned .logo,
+.home-brand .logo {
+  view-transition-name: none !important;
+}
+
 /* The logo link's tap area is taller than the logo, without moving it. */
 .brand-row {
   padding-block: 8px;

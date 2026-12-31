@@ -67,9 +67,9 @@ const FIXES = [
 
   // Home tile and arrival.
   await p.goto(B + '/', { waitUntil: 'networkidle' });
-  ok('home has a security tile', (await p.$$eval('a.landing-tile', (t) => t.map((x) => x.getAttribute('href')))).includes('/security/web'));
+  ok('home has a security tile', (await p.$$eval('a.home-card', (t) => t.map((x) => x.getAttribute('href')))).includes('/security/web'));
   await p.waitForTimeout(3500);
-  await p.click('a.landing-tile[href="/security/web"]');
+  await p.click('a.home-card[href="/security/web"]');
   await p.waitForSelector('.cm-content');
   ok('opens the workspace on the security route', p.url() === B + '/security/web' && /Web security/.test(await p.textContent('h1.sr-only')));
   ok('the editor starts with the Acme Shop page', /Join Acme Shop/.test(await p.textContent('.cm-content')));

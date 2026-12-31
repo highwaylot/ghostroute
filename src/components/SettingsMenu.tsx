@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import type { Theme } from '../lib/ThemeContext';
+import { setLayout, useLayout, type Layout } from '../lib/layout';
 import { isSoundOn, setSoundOn } from '../lib/sound';
 
 type Props = {
@@ -37,6 +38,7 @@ type Confirm = 'route' | 'all' | null;
 // this gear. The two resets each take a second click inside the menu.
 export function SettingsMenu({ theme, onToggleTheme, onRestartRoute, onRestartTrack, routeLabel }: Props) {
   const [open, setOpen] = useState(false);
+  const layout = useLayout();
   const [sound, setSound] = useState(isSoundOn);
   const [confirm, setConfirm] = useState<Confirm>(null);
   const rootRef = useRef<HTMLDivElement>(null);
@@ -122,6 +124,17 @@ export function SettingsMenu({ theme, onToggleTheme, onRestartRoute, onRestartTr
               >
                 dark
               </button>
+            </div>
+          </div>
+
+          <div className="settings-row">
+            <span className="settings-label">layout</span>
+            <div className="settings-seg" role="radiogroup" aria-label="Layout">
+              {(['classic', 'focus'] as Layout[]).map((l) => (
+                <button key={l} role="radio" aria-checked={layout === l} className={`settings-seg-btn ${layout === l ? 'active' : ''}`} onClick={() => setLayout(l)}>
+                  {l}
+                </button>
+              ))}
             </div>
           </div>
 

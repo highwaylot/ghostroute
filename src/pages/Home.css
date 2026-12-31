@@ -139,20 +139,6 @@
   margin: 0 auto;
 }
 
-/* The mission line sits between the hero and the language tiles. The
-   hero carries 40px of bottom margin for the tiles' sake; pulling the
-   mission up with a negative top margin keeps the hero-to-mission gap
-   tight (they read as one unit) without touching the hero rule, which
-   other landing-style pages share. */
-.landing-mission {
-  font-family: var(--sans);
-  font-size: 16px;
-  line-height: 1.6;
-  color: #b7c0f0;
-  max-width: 52ch;
-  margin: -16px auto 36px;
-}
-
 .landing-tiles {
   display: flex;
   gap: 16px;
@@ -235,16 +221,6 @@
 }
 
 
-/* The plain "what this is" line under the mission statement. */
-.landing-what {
-  font-family: var(--sans);
-  font-size: 15px;
-  line-height: 1.6;
-  color: #b7c0f0;
-  max-width: 54ch;
-  margin: -24px auto 32px;
-}
-
 /* Who runs it, and where your work lives. Pinned to the bottom of the
    landing; the landing reserves room for it so it never covers the tiles. */
 .landing {
@@ -279,47 +255,4 @@
 
 .landing-tile:active {
   transform: scale(0.97);
-}
-
-/* The second row on the home page: the history sections. Smaller than the
-   language tiles, so the code tracks stay the main thing. */
-.landing-stories-label {
-  font-family: var(--mono);
-  font-size: 12px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: #8f9ada;
-  margin: 28px 0 12px;
-}
-
-.landing-tile-story {
-  min-width: 160px;
-  padding: 16px 20px;
-  gap: 2px;
-}
-
-.landing-tile-story .landing-tile-label {
-  font-size: 17px;
-}
-
-.landing-tile-sub {
-  font-family: var(--mono);
-  font-size: 11px;
-  color: #9aa4d4;
-}
-
-/* Phones: two columns, so every course and section fits one screen. */
-@media (max-width: 480px) {
-  .landing-tiles:not(.landing-tiles-grid) {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-  }
-  .landing-tiles:not(.landing-tiles-grid) .landing-tile {
-    min-width: 0;
-    padding: 22px 8px;
-  }
-  .landing-tiles-stories .landing-tile-story {
-    padding: 14px 8px;
-  }
 }
