@@ -1,9 +1,19 @@
 :root {
-  --blue: #3b63e8;
-  --blue-bright: #5478f0;
-  --navy: #121a3d;
-  --ink: #1e2440;
-  --ink-dim: #676d8c;
+  --blue: #5646c0;
+  --blue-bright: #6b5bd6;
+  --navy: #13162b;
+  /* The top bar and the landing pages, dark in both themes, and the lines
+     and lavender drawn on them. */
+  --bar: #080b1f;
+  --bar-line: rgba(178, 180, 226, 0.36);
+  --lavender: #bcb8f7;
+  /* Text on --blue, the accent. Dark in dark mode, where the accent is pale. */
+  --on-accent: #fff;
+  --accent-hover: #47389f;
+  /* The logo keeps its own blue. */
+  --brand: #5478f0;
+  --ink: #171a30;
+  --ink-dim: #62657f;
   --line: #e4e6f0;
   --panel: #f4f5fa;
   --bg: #fdfdfe;
@@ -14,7 +24,7 @@
      about light mode changed, but dark mode can now give it a distinct,
      visible-above-the-page value instead of leaving it stuck white. */
   --surface: #fff;
-  --ghost: #9aa8e8;
+  --ghost: #bcb8f7;
   /* Darkened for 4.5:1 on the light panels (were #d6455f, 3.2-4.3:1). */
   --error: #c2334f;
   --ok: #177a56;
@@ -54,18 +64,18 @@
    choice yet, so the *default* still respects the system, but once
    someone's picked a side, that's what they get. */
 :root[data-theme='dark'] {
-  --navy: #0a0e24;
-  --ink: #e9ecfb;
-  --ink-dim: #9aa4d4;
-  --line: #2a3268;
-  --panel: #171c40;
-  --bg: #0d1130;
-  --surface: #161b3e;
-  --ghost: #9aa8e8;
+  --navy: #13162b;
+  --ink: #eeeffc;
+  --ink-dim: #b9bbe6;
+  --line: rgba(178, 180, 226, 0.36);
+  --panel: #13162b;
+  --bg: #080b1f;
+  --surface: #13162b;
+  --ghost: #bcb8f7;
   --error: #e0637a;
   --ok: #3ac981;
   /* Plain --blue text on navy is too dark to read (under 4.5:1). */
-  --link: #8fa0ff;
+  --link: #bcb8f7;
   --diff-basic: #3ac981;
   --diff-medium: #dfa33e;
   --diff-hard: #e0637a;
@@ -76,6 +86,10 @@
   --solved-chip-border: rgba(58, 201, 129, 0.35);
 
   color-scheme: dark;
+  --blue: #bcb8f7;
+  --blue-bright: #d0cdfb;
+  --on-accent: #0a0d22;
+  --accent-hover: #d0cdfb;
 }
 
 * {
@@ -92,13 +106,13 @@ body,
   background: var(--bg);
 }
 
-/* The landing pages are navy edge to edge, so the page behind them is
-   too. That keeps overscroll navy, and it is the colour the page
+/* The landing pages are dark edge to edge, so the page behind them is
+   too. That keeps overscroll dark, and it is the colour the page
    transition fades through, so it never flashes white. */
 html:has(.landing),
 html:has(.landing) body,
 html:has(.landing) #root {
-  background: var(--navy);
+  background: var(--bar);
 }
 
 button {
@@ -184,7 +198,7 @@ html.logo-unpinned .logo,
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  color: var(--blue-bright);
+  color: var(--brand);
 }
 
 .wordmark {
@@ -251,15 +265,14 @@ html.theme-switching *::after {
    (TransitionLink). A short fade-through, never a crossfade: the old page
    is gone in 80ms, then the new one fades in while settling from 98.5%
    to full size, so the two pages never show through each other. What
-   shows in between is navy, the colour behind the logo on every page.
-   The logo is on the same pixel on every page (see .landing-brand), so it
+   shows in between is the bar color, which is behind the logo on every page.
+   The logo is on the same pixel on every page but the landing ones, so it
    is pinned above both and never moves or fades.
    --------------------------------------------------------------------- */
 html.page-transition {
-  background: var(--navy);
+  background: var(--bar);
 }
 
-.landing-brand .logo,
 .topbar .brand-row .logo,
 .story-topbar .story-brand .logo {
   view-transition-name: site-logo;

@@ -72,7 +72,7 @@ const B = 'http://localhost:4173';
 
   // theme toggle
   await p.click('.story-theme');
-  ok('theme toggle switches to dark', (await p.evaluate(() => document.documentElement.dataset.theme)) === 'dark');
+  ok('theme toggle switches to light', (await p.evaluate(() => document.documentElement.dataset.theme)) === 'light');
   await p.click('.story-theme');
 
   // switch to game design via the top bar, logo still pinned

@@ -81,14 +81,14 @@ const SITE = 'https://www.tagsmiths.com';
     await q.goto(B + path, { waitUntil: 'networkidle' });
     const bg = await q.$eval(sel, (e) => getComputedStyle(e).backgroundColor);
     const h1 = (await q.textContent('h1')).trim();
-    ok(`no JS ${path}: content and styles present`, bg === 'rgb(18, 26, 61)' && h1.length > 3, `${bg} "${h1.slice(0, 40)}"`);
+    ok(`no JS ${path}: content and styles present`, bg === 'rgb(8, 11, 31)' && h1.length > 3, `${bg} "${h1.slice(0, 40)}"`);
   }
   await nojs.close();
 
   // A returning learner: dark theme and saved progress. No flash of light,
   // the saved step shows, nothing logged.
   const ret = await b.newContext({ viewport: { width: 1366, height: 860 }, colorScheme: 'light' });
-  await ret.addInitScript(() => { try { localStorage.setItem('tagsmiths-theme', 'dark'); localStorage.setItem('tagsmiths-step-v3', '3'); } catch {} });
+  await ret.addInitScript(() => { try { localStorage.setItem('tagsmiths-theme-choice', 'light'); localStorage.setItem('tagsmiths-step-v3', '3'); } catch {} });
   const r2 = await ret.newPage();
   const errs2 = [];
   r2.on('pageerror', (e) => errs2.push(e.message));
@@ -97,11 +97,11 @@ const SITE = 'https://www.tagsmiths.com';
   r2.on('domcontentloaded', async () => { themeAtFirstPaint = await r2.evaluate(() => document.documentElement.dataset.theme).catch(() => null); });
   await r2.goto(B + '/html/website', { waitUntil: 'networkidle' });
   await r2.waitForTimeout(600);
-  ok('returning dark-mode reader: dark from the first paint', themeAtFirstPaint === 'dark', String(themeAtFirstPaint));
+  ok('returning light-mode reader: light from the first paint', themeAtFirstPaint === 'light', String(themeAtFirstPaint));
   ok('returning learner: saved step shows after takeover', /4\s*\/\s*15/.test(await r2.textContent('body')));
   ok('returning learner: no errors logged', errs2.length === 0, errs2.join(' | '));
   await r2.goto(B + '/ai', { waitUntil: 'networkidle' });
-  ok('returning reader: theme button label matches the theme', (await r2.textContent('.story-theme-label')).trim() === 'light');
+  ok('returning reader: theme button label matches the theme', (await r2.textContent('.story-theme-label')).trim() === 'dark');
   await ret.close();
 
   // Deeper workspace addresses get the app shell and still work.

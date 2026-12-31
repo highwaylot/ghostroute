@@ -12,7 +12,7 @@ const LINKS = [
   { id: 'reference', label: 'reference', short: 'ref', to: '/reference' },
 ];
 
-// The navy bar on the reading pages (the two stories and the reference).
+// The bar on the reading pages (the two stories and the reference).
 // Laid out like the landing brand and the workspace bar, so the logo sits
 // on the same pixel on every page.
 const noop = () => () => {};
@@ -20,10 +20,10 @@ const noop = () => () => {};
 export function ReadingTopbar({ current }: { current: string }) {
   const { theme: savedTheme, toggleTheme } = useTheme();
   // The theme is only known in the browser. The takeover of the
-  // prerendered page renders the build's default (light), then this
+  // prerendered page renders the build's default (dark), then this
   // switches to the reader's real theme right after.
   const hydrated = useSyncExternalStore(noop, () => true, () => false);
-  const theme = hydrated ? savedTheme : 'light';
+  const theme = hydrated ? savedTheme : 'dark';
   return (
     <header className="story-topbar">
       <TransitionLink to="/" className="brand-row story-brand" aria-label="tagsmiths home">

@@ -145,7 +145,7 @@ const FIXES = [
   const deep = await ctx.request.get(`${B}/security/web/sandbox`);
   ok('/security/web/sandbox is served (app shell)', deep.status() === 200);
   await p.goto(B + '/security/web/sandbox', { waitUntil: 'networkidle' });
-  ok('the sandbox opens on a blank editor for this track', !!(await p.$('.cm-content')));
+  ok('the sandbox opens on a blank editor for this track', !!(await p.waitForSelector('.cm-content', { timeout: 5000 }).catch(() => null)));
 
   // Phone.
   const ph = await b.newPage({ viewport: { width: 390, height: 844 } });

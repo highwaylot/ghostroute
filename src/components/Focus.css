@@ -1,105 +1,9 @@
-/* The "focus" layout, chosen in settings. Everything here is scoped to
-   .app-focus, so the classic layout is untouched when it is off.
-   .app-focus .fx-route is the step / editor / output grid on the route tab. */
+/* The "focus" layout, chosen in settings: the arrangement only, colors come
+   from the site's palette. Scoped to .app-focus, so classic is untouched. */
 
-.app-focus {
-  --blue: #5646c0;
-  --blue-bright: #6b5bd6;
-  --link: #5646c0;
-  --fx-hover: #47389f;
-  --fx-on-accent: #fff;
-  --lavender: #bcb8f7;
-  background: var(--bg);
-}
-
-:root[data-theme='dark'] .app-focus {
-  --navy: #13162b;
-  --bg: #080b1f;
-  --panel: #13162b;
-  --surface: #13162b;
-  --line: rgba(178, 180, 226, 0.36);
-  --ink: #eeeffc;
-  --ink-dim: #b9bbe6;
-  --blue: #bcb8f7;
-  --blue-bright: #d0cdfb;
-  --link: #bcb8f7;
-  --fx-hover: #d0cdfb;
-  --fx-on-accent: #0a0d22;
-}
-
-/* The bar and the step panel are page-colored; only the edges draw them. */
-:root[data-theme='dark'] .app-focus .topbar,
+/* The step panel is page-colored in dark mode; its edge draws it. */
 :root[data-theme='dark'] .app-focus .fx-route .rail-column {
   background: var(--bg);
-}
-
-/* The logo keeps its own blue. */
-.app-focus .brand-row {
-  --blue: #3b63e8;
-  --blue-bright: #5478f0;
-}
-
-/* The editor sits on the page color. */
-:root[data-theme='dark'] .app-focus .cm-editor,
-:root[data-theme='dark'] .app-focus .cm-editor .cm-gutters {
-  background-color: var(--bg);
-}
-
-/* Text on the accent color */
-.app-focus .btn-primary,
-.app-focus .assist-btn.active,
-.app-focus .settings-seg-btn.active,
-.app-focus .topbar-action.active,
-.app-focus .key-cat.active,
-.app-focus .nest-spine-tabs button.active,
-.app-focus .nest-chapter-item.active,
-.app-focus .nest-chapter-item.active *,
-.app-focus .myprojects-item.active,
-.app-focus .myprojects-item.active *,
-.app-focus .tier-card.active,
-.app-focus .tier-card.active .tier-card-title,
-.app-focus .tier-card.active .tier-card-snip,
-.app-focus .skip-link {
-  color: var(--fx-on-accent);
-}
-
-:root[data-theme='dark'] .app-focus .tier-card.active .tier-card-snip {
-  background: rgba(255, 255, 255, 0.35);
-}
-
-.app-focus .btn-primary:hover:not(:disabled) {
-  background: var(--fx-hover);
-  border-color: var(--fx-hover);
-}
-
-/* Top bar: the current tab is underlined instead of filled */
-.app-focus .topbar {
-  border-bottom-color: rgba(178, 180, 226, 0.36);
-}
-
-.app-focus .tab {
-  color: #dcddf7;
-  border-radius: 0;
-}
-
-.app-focus .tab:hover {
-  background: none;
-  color: var(--lavender);
-}
-
-.app-focus .tab.active {
-  background: none;
-  color: var(--lavender);
-  box-shadow: inset 0 -2px 0 var(--lavender);
-}
-
-.app-focus .topbar-action:not(.active) {
-  background: transparent;
-  border-color: rgba(178, 180, 226, 0.45);
-}
-
-.app-focus .topbar-action:not(.active):hover {
-  border-color: var(--lavender);
 }
 
 /* Where you are */
@@ -167,7 +71,7 @@
 }
 
 .fx-step.reached:hover::before {
-  background: var(--fx-hover);
+  background: var(--accent-hover);
 }
 
 /* The step: one panel with the assistance control at its foot */

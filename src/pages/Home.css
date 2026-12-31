@@ -2,7 +2,7 @@
   position: relative;
   min-height: 100vh;
   min-height: 100svh;
-  background: var(--navy);
+  background: var(--bar);
   color: #fff;
   display: flex;
   /* Centering via auto margins on the child, not align-items: center — a
@@ -56,31 +56,9 @@
 }
 
 .pong-quit:hover {
-  background: rgba(59, 99, 232, 0.5);
+  background: color-mix(in srgb, var(--blue) 50%, transparent);
 }
 
-/* Laid out like the workspace's top bar (same height, same side padding,
-   centered), so the logo sits on the exact same pixel on every page and
-   never moves when you go between them. */
-.landing-brand {
-  position: absolute;
-  top: 0;
-  left: 0;
-  height: 60px;
-  padding: 0 16px;
-  display: flex;
-  align-items: center;
-  z-index: 2;
-  text-decoration: none;
-  color: var(--blue-bright);
-}
-
-@media (max-width: 480px) {
-  .landing-brand {
-    height: 56px;
-    padding: 0 12px;
-  }
-}
 
 .landing-inner {
   position: relative;
@@ -97,7 +75,7 @@
   font-family: var(--sans);
   font-weight: 700;
   font-size: 14px;
-  color: #9aa4d4;
+  color: #b9bbe6;
   text-decoration: none;
   padding: 6px 8px;
   margin-bottom: 20px;
@@ -113,7 +91,7 @@
   font-size: 13px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #8f9ada;
+  color: #b9bbe6;
   margin-bottom: 10px;
 }
 
@@ -134,7 +112,7 @@
 
 .landing-blurb {
   font-size: 15px;
-  color: #b7c0f0;
+  color: #b9bbe6;
   max-width: 46ch;
   margin: 0 auto;
 }
@@ -163,8 +141,8 @@
 }
 
 .landing-tile:hover {
-  background: rgba(59, 99, 232, 0.25);
-  border-color: rgba(59, 99, 232, 0.5);
+  background: color-mix(in srgb, var(--blue) 25%, transparent);
+  border-color: color-mix(in srgb, var(--blue) 50%, transparent);
   transform: translateY(-2px);
 }
 
@@ -216,7 +194,7 @@
 .landing-tile-desc {
   font-family: var(--sans);
   font-size: 13px;
-  color: #9aa4d4;
+  color: #b9bbe6;
   line-height: 1.5;
 }
 
@@ -237,7 +215,7 @@
   text-align: center;
   font-size: 13px;
   line-height: 1.5;
-  color: #9aa4d4;
+  color: #b9bbe6;
 }
 
 .site-footer p {
@@ -246,7 +224,7 @@
 }
 
 .site-footer a {
-  color: #c8d0ff;
+  color: #dcddf7;
 }
 
 .landing--pong .site-footer {

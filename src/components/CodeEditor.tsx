@@ -6,7 +6,6 @@ import { EditorView } from '@codemirror/view';
 import { Prec } from '@codemirror/state';
 import { HighlightStyle, syntaxHighlighting } from '@codemirror/language';
 import { tags } from '@lezer/highlight';
-import { useLayout } from '../lib/layout';
 import { runDiagnostics } from '../lib/diagnostics';
 import { useTheme } from '../lib/ThemeContext';
 
@@ -34,18 +33,23 @@ const diagnosticsLinter = linter((view) => {
   return diagnostics;
 });
 
-// The focus layout's code colors, for dark mode: green tags, sand names of
-// attributes and properties, lavender for everything written between them.
-const focusColors = Prec.highest(
-  syntaxHighlighting(
-    HighlightStyle.define([
-      { tag: [tags.angleBracket, tags.tagName], color: '#b9dfac' },
-      { tag: [tags.attributeName, tags.propertyName, tags.className], color: '#f3dca2' },
-      { tag: [tags.content, tags.attributeValue, tags.string, tags.atom, tags.number], color: '#cfc6fb' },
-      { tag: tags.comment, color: '#9a9dc6' },
-    ]),
-  ),
-);
+// The site's code colors, the same ones the home page example uses: green
+// tags, sand attribute names, lavender for what is written between them.
+const codeColors = (tag: string, name: string, text: string, comment: string) =>
+  Prec.highest(
+    syntaxHighlighting(
+      HighlightStyle.define([
+        { tag: [tags.angleBracket, tags.tagName], color: tag },
+        { tag: [tags.attributeName, tags.propertyName, tags.className], color: name },
+        { tag: [tags.attributeValue, tags.string, tags.atom, tags.number], color: text },
+        { tag: tags.comment, color: comment },
+      ]),
+    ),
+  );
+const COLORS = {
+  dark: codeColors('#b9dfac', '#f3dca2', '#cfc6fb', '#9a9dc6'),
+  light: codeColors('#1d6b3c', '#855800', '#5646c0', '#62657f'),
+};
 
 const chrome = EditorView.theme({
   '&': { fontSize: '14px', height: '100%' },
@@ -65,7 +69,6 @@ const narrow = typeof window !== 'undefined' && typeof window.matchMedia === 'fu
 export function CodeEditor({ value, onChange, label = 'Code editor' }: Props) {
   const viewRef = useRef<EditorView | null>(null);
   const { theme } = useTheme();
-  const focus = useLayout() === 'focus';
   const hintId = useId();
   // Tab indents inside the editor, so a keyboard user needs the way out
   // spelled out (WCAG 2.1.2): Esc, then Tab. The note is visible while the
@@ -110,7 +113,7 @@ export function CodeEditor({ value, onChange, label = 'Code editor' }: Props) {
         theme={theme}
         // autoCloseTags off — auto-inserting closing tags as you type was
         // fighting the point of the route, which is writing the tag yourself.
-        extensions={[html({ autoCloseTags: false }), diagnosticsLinter, lintGutter(), chrome, a11y, ...(focus && theme === 'dark' ? [focusColors] : []), ...(narrow ? [EditorView.lineWrapping] : [])]}
+        extensions={[html({ autoCloseTags: false }), diagnosticsLinter, lintGutter(), chrome, a11y, COLORS[theme], ...(narrow ? [EditorView.lineWrapping] : [])]}
         onChange={onChange}
         onCreateEditor={(view) => {
           viewRef.current = view;

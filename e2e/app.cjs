@@ -15,7 +15,7 @@ const B = 'http://localhost:4173';
   for (const [w, h] of [[1366, 820], [700, 900], [390, 844]]) {
     const pg = await b.newPage({ viewport: { width: w, height: h } });
     const at = [];
-    for (const path of ['/html/website', '/javascript', '/ai', '/game-design', '/reference', '/reference/html/main', '/blog', '/blog/how-to-read-error-messages']) {
+    for (const path of ['/html/website', '/ai', '/game-design', '/reference', '/reference/html/main', '/blog', '/blog/how-to-read-error-messages']) {
       await pg.goto(B + path, { waitUntil: 'networkidle' });
       at.push(await logoAt(pg));
     }
@@ -54,6 +54,15 @@ const B = 'http://localhost:4173';
   ok('focus layout: kept after a reload', !!(await p.waitForSelector('.fx-route', { timeout: 3000 }).catch(() => null)));
   await pick('classic');
   ok('classic layout: one click back', !(await p.$('.app-focus')) && !!(await p.$('.track')) && (await p.textContent('.cm-content')).includes('mine'));
+
+  // Dark is the default whatever the system prefers; light is remembered.
+  await p.goto(B + '/reference', { waitUntil: 'networkidle' });
+  const theme = () => p.evaluate(() => document.documentElement.dataset.theme);
+  ok('theme: dark by default, on a light system too', (await theme()) === 'dark');
+  await p.click('.story-theme');
+  await p.reload({ waitUntil: 'networkidle' });
+  ok('theme: light is kept after a reload', (await theme()) === 'light');
+  await p.click('.story-theme');
 
   // Page transitions still run, fading through navy, with the logo pinned.
   await p.goto(B + '/', { waitUntil: 'networkidle' }); await p.waitForTimeout(3500);

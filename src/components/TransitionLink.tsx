@@ -39,7 +39,7 @@ export async function navigateWithTransition(navigate: (to: string) => void, to:
   // light background mid-fade.
   const root = document.documentElement;
   // Set before the old page is captured (see .logo-unpinned in index.css).
-  const ownBar = (path: string) => path === '/' || path === '/html';
+  const ownBar = (path: string) => !(isWorkspacePath(path) || isStoryPath(path) || isReferencePath(path) || isBlogPath(path));
   if (ownBar(to) || ownBar(window.location.pathname)) root.classList.add('logo-unpinned');
   const transition = start.call(document, () => {
     root.classList.add('page-transition');

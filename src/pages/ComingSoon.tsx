@@ -1,8 +1,14 @@
 import { TransitionLink } from '../components/TransitionLink';
-import { Logo } from '../components/Logo';
+import { LandingFrame } from '../components/LandingFrame';
+import { Arrow } from '../components/Arrow';
 import { usePageMeta } from '../lib/pageMeta';
 import { usePreloadWorkspace } from '../lib/usePreloadWorkspace';
-import './Home.css';
+
+const READY = [
+  ['html', '/html'],
+  ['css', '/css/website'],
+  ['security', '/security/web'],
+];
 
 type Props = {
   title: string;
@@ -20,42 +26,21 @@ export default function ComingSoon({ title, backTo, backLabel, previewTo }: Prop
     noindex: true,
   });
   return (
-    <div className="landing">
-      <TransitionLink to="/" className="landing-brand">
-        <Logo size={20} />
-      </TransitionLink>
-      <main className="landing-inner view-settle">
-        <TransitionLink to={backTo} className="landing-back">
-          ← {backLabel}
-        </TransitionLink>
-        <span className="landing-eyebrow">{title}</span>
-        <h1 className="landing-hero landing-hero-sub">coming soon.</h1>
-        <p className="landing-blurb">
-          {previewTo
-            ? "Not finished, but there's an early draft of the Route to poke at."
-            : "This course is not available yet. HTML, CSS and web security are available now."}
-        </p>
-        {!previewTo && (
-          <p className="landing-blurb">
-            <TransitionLink to="/html" className="landing-back">
-              html →
-            </TransitionLink>{' '}
-            ·{' '}
-            <TransitionLink to="/css/website" className="landing-back">
-              css →
-            </TransitionLink>{' '}
-            ·{' '}
-            <TransitionLink to="/security/web" className="landing-back">
-              security →
+    <LandingFrame back={{ to: backTo, label: backLabel }}>
+      <span className="landing-eyebrow">{title}</span>
+      <h1 className="landing-hero hub-title">coming soon.</h1>
+      <p className="hub-sub">
+        {previewTo ? 'Not finished. An early draft of the course is open to try.' : 'This course is not available yet. These are available now:'}
+      </p>
+      <ul className="hub-links">
+        {(previewTo ? [['try the early draft', previewTo]] : READY).map(([label, to]) => (
+          <li key={to}>
+            <TransitionLink to={to} className="home-link">
+              {label} <Arrow />
             </TransitionLink>
-          </p>
-        )}
-        {previewTo && (
-          <TransitionLink to={previewTo} className="landing-back" style={{ marginTop: 8 }}>
-            try the early draft →
-          </TransitionLink>
-        )}
-      </main>
-    </div>
+          </li>
+        ))}
+      </ul>
+    </LandingFrame>
   );
 }

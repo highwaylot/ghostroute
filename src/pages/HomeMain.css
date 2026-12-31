@@ -2,21 +2,12 @@
    drifting digits keep to the margins on either side. Always dark. */
 
 .home {
-  --home-bg: #080b1f;
   --home-panel: #13162b;
   --home-line: rgba(178, 180, 226, 0.45);
   --home-soft: #b9bbe6;
-  --lavender: #bcb8f7;
   --sand: #f3dca2;
   --sage: #b9dfac;
-  background: var(--home-bg);
   padding: 0;
-}
-
-html:has(.home),
-html:has(.home) body,
-html:has(.home) #root {
-  background: #080b1f;
 }
 
 .home .landing-inner {
@@ -363,7 +354,29 @@ a:hover > .home-arrow {
   max-width: none;
 }
 
-/* The HTML course chooser (/html) */
+/* The small pages: /html, coming soon, not found (LandingFrame) */
+.home > .landing-inner:has(.hub-links) {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+}
+
+.home:has(.hub-links) .hub {
+  flex: 1;
+}
+
+.hub-links {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 36px;
+  margin: 0;
+  padding: 0;
+}
+
+.hub-links .home-link {
+  padding: 8px 0;
+}
 .hub-back {
   display: inline-flex;
   align-items: center;

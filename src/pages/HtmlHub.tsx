@@ -1,13 +1,9 @@
 import type { ReactNode } from 'react';
 import { TransitionLink } from '../components/TransitionLink';
-import { Logo } from '../components/Logo';
-import { CodeFlow } from '../components/CodeFlow';
+import { LandingFrame } from '../components/LandingFrame';
 import { Arrow } from '../components/Arrow';
-import { SiteFooter } from '../components/SiteFooter';
 import { usePageMeta } from '../lib/pageMeta';
 import { usePreloadWorkspace } from '../lib/usePreloadWorkspace';
-import './Home.css';
-import './HomeMain.css';
 
 // Small drawings of what each course builds. Decoration: hidden from screen
 // readers and kept out of search snippets.
@@ -87,38 +83,24 @@ export default function HtmlHub() {
     path: '/html',
   });
   return (
-    <div className="landing home">
-      <CodeFlow />
-      <div className="landing-inner view-settle">
-        <header className="home-bar">
-          <TransitionLink to="/" className="home-brand" aria-label="tagsmiths home">
-            <Logo size={24} />
+    <LandingFrame back={{ to: '/', label: 'code.' }}>
+      <span className="landing-eyebrow">html</span>
+      <h1 className="landing-hero hub-title">choose a course.</h1>
+      <p className="hub-sub">Learn HTML by building something real.</p>
+      <div className="hub-cards">
+        {TRACKS.map((t) => (
+          <TransitionLink key={t.id} to={t.to} className="home-card hub-card">
+            <div className="hub-stage" aria-hidden="true" data-nosnippet="">
+              {t.picture}
+            </div>
+            <span className="home-card-title">{t.label}</span>
+            <span className="home-card-sub">{t.desc}</span>
+            <span className="hub-begin">
+              Begin course <Arrow />
+            </span>
           </TransitionLink>
-        </header>
-        <main className="hub">
-          <TransitionLink to="/" className="hub-back">
-            <Arrow /> code.
-          </TransitionLink>
-          <span className="landing-eyebrow">html</span>
-          <h1 className="landing-hero hub-title">choose a course.</h1>
-          <p className="hub-sub">Learn HTML by building something real.</p>
-          <div className="hub-cards">
-            {TRACKS.map((t) => (
-              <TransitionLink key={t.id} to={t.to} className="home-card hub-card">
-                <div className="hub-stage" aria-hidden="true" data-nosnippet="">
-                  {t.picture}
-                </div>
-                <span className="home-card-title">{t.label}</span>
-                <span className="home-card-sub">{t.desc}</span>
-                <span className="hub-begin">
-                  Begin course <Arrow />
-                </span>
-              </TransitionLink>
-            ))}
-          </div>
-        </main>
-        <SiteFooter />
+        ))}
       </div>
-    </div>
+    </LandingFrame>
   );
 }

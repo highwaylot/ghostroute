@@ -10,8 +10,8 @@
   align-items: center;
   gap: 12px;
   padding: 12px 16px;
-  background: var(--navy);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--bar);
+  border-bottom: 1px solid var(--bar-line);
   flex-shrink: 0;
   position: sticky;
   top: 0;
@@ -88,9 +88,9 @@
   font-size: 13px;
   height: 36px;
   padding: 0 14px;
-  color: #9aa4d4;
+  color: #dcddf7;
   cursor: pointer;
-  border-radius: 6px;
+  border-radius: 0;
   background: none;
   border: none;
   white-space: nowrap;
@@ -104,13 +104,13 @@
 }
 
 .tab:hover {
-  background: rgba(255, 255, 255, 0.06);
-  color: #fff;
+  color: var(--lavender);
 }
 
+/* Underlined, not filled: the bar stays quiet. */
 .tab.active {
-  color: #fff;
-  background: rgba(59, 99, 232, 0.35);
+  color: var(--lavender);
+  box-shadow: inset 0 -2px 0 var(--lavender);
 }
 
 /* Top-right utility cluster: My Projects + Key Index. Pulled out of the
@@ -133,19 +133,19 @@
   height: 36px;
   padding: 0 14px;
   border-radius: 8px;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(178, 180, 226, 0.45);
+  background: transparent;
   color: #fff;
   cursor: pointer;
   white-space: nowrap;
 }
 
 .topbar-action:hover {
-  background: rgba(255, 255, 255, 0.14);
-  border-color: rgba(255, 255, 255, 0.32);
+  border-color: var(--lavender);
 }
 
 .topbar-action.active {
+  color: var(--on-accent);
   background: var(--blue);
   border-color: var(--blue);
 }
@@ -278,7 +278,7 @@
   align-items: center;
   justify-content: center;
   background: rgba(255, 255, 255, 0.1);
-  color: #8fa0ff;
+  color: #bcb8f7;
 }
 
 .accordion-header-body {
@@ -299,7 +299,7 @@
 .accordion-header-desc {
   font-size: 12px;
   line-height: 1.4;
-  color: #b9c0e6;
+  color: #b9bbe6;
 }
 
 .accordion-section.expanded .accordion-header-desc {
@@ -324,12 +324,12 @@
   font-size: 11px;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: #8b93c4;
+  color: #b9bbe6;
 }
 
 .accordion-chev {
   flex-shrink: 0;
-  color: #8b93c4;
+  color: #b9bbe6;
   transition: transform 0.2s ease;
 }
 
@@ -468,7 +468,7 @@
   font-size: 11px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #9aa4d4; /* was #7783b8, 4.3:1 on the rail navy */
+  color: #b9bbe6; /* was #9a9dc6, 4.3:1 on the rail navy */
   margin-bottom: 10px;
 }
 
@@ -488,12 +488,12 @@
    the dark Route rail and a light background (e.g. inside a puzzle)
    just by adding .light, instead of needing two separate components. */
 .assist-control {
-  --assist-label: #7783b8;
+  --assist-label: #9a9dc6;
   --assist-btn-bg: rgba(255, 255, 255, 0.05);
   --assist-btn-border: rgba(255, 255, 255, 0.16);
-  --assist-btn-fg: #c8d0ff;
+  --assist-btn-fg: #dcddf7;
   --assist-btn-hover: rgba(255, 255, 255, 0.12);
-  --assist-desc: #8f9ada;
+  --assist-desc: #b9bbe6;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -549,7 +549,7 @@
 .assist-btn.active {
   background: var(--blue);
   border-color: var(--blue);
-  color: #fff;
+  color: var(--on-accent);
 }
 
 .assist-desc {
@@ -597,7 +597,7 @@
   font-size: 11px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #9aa4d4;
+  color: #b9bbe6;
   margin-bottom: 8px;
 }
 
@@ -607,7 +607,7 @@
   font-size: 11px;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: #6d78ab;
+  color: #9a9dc6;
   margin-bottom: 8px;
 }
 
@@ -615,7 +615,7 @@
   margin: 0;
   font-size: 15px;
   line-height: 1.55;
-  color: #eef0ff;
+  color: #eeeffc;
   max-width: 72ch;
 }
 
@@ -758,7 +758,7 @@
 }
 
 .ghost-tip .target {
-  color: #eef0ff;
+  color: #eeeffc;
 }
 
 .ghost-tip .hint {
@@ -809,7 +809,7 @@
   margin-top: 10px;
   padding-top: 10px;
   border-top: 1px solid rgba(255, 255, 255, 0.1);
-  color: #9aa0b4;
+  color: #b9bbe6;
   font-size: 13px;
   font-style: italic;
   line-height: 1.5;
@@ -820,7 +820,7 @@
   margin-top: 2px;
   font-family: var(--mono);
   font-style: normal;
-  color: #6b7086;
+  color: #9a9dc6;
 }
 
 .ghost-tip-actions {
@@ -859,7 +859,7 @@
   background: rgba(0, 0, 0, 0.25);
   padding: 1px 6px;
   border-radius: 4px;
-  color: #c8d0ff;
+  color: #dcddf7;
 }
 
 /* Key index — slide-in overlay, not a layout column */
@@ -939,7 +939,7 @@
   font-size: 12px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #8f9ada;
+  color: #b9bbe6;
   margin: 0;
   font-weight: 700;
 }
@@ -947,7 +947,7 @@
 .sidebar-close {
   background: none;
   border: none;
-  color: #9aa4d4;
+  color: #b9bbe6;
   font-size: 20px;
   line-height: 1;
   cursor: pointer;
@@ -972,7 +972,7 @@
 }
 
 .key-search::placeholder {
-  color: #7783b8;
+  color: #9a9dc6;
 }
 
 .key-categories {
@@ -991,7 +991,7 @@
   border-radius: 999px;
   border: 1px solid rgba(255, 255, 255, 0.14);
   background: rgba(255, 255, 255, 0.04);
-  color: #9aa4d4;
+  color: #b9bbe6;
   cursor: pointer;
 }
 
@@ -1002,7 +1002,7 @@
 .key-cat.active {
   background: var(--blue);
   border-color: var(--blue);
-  color: #fff;
+  color: var(--on-accent);
 }
 
 .key-list {
@@ -1026,13 +1026,13 @@
 .key-item .tag {
   font-family: var(--mono);
   font-size: 13px;
-  color: #c8d0ff;
+  color: #dcddf7;
   display: block;
 }
 
 .key-item .desc {
   font-size: 12px;
-  color: #9aa4d4;
+  color: #b9bbe6;
   margin-top: 3px;
   line-height: 1.45;
   display: block;
@@ -1071,7 +1071,7 @@
   right: 6px;
   border-color: rgba(255, 255, 255, 0.2);
   background: rgba(255, 255, 255, 0.1);
-  color: #9aa4d4;
+  color: #b9bbe6;
   opacity: 0;
   transition: opacity 0.15s ease;
 }
@@ -1087,7 +1087,7 @@
 }
 
 .key-empty {
-  color: #7783b8;
+  color: #9a9dc6;
   font-size: 13px;
 }
 
@@ -1181,13 +1181,13 @@
 
 .btn-primary {
   background: var(--blue);
-  color: #fff;
+  color: var(--on-accent);
   border-color: var(--blue);
 }
 
 .btn-primary:hover:not(:disabled) {
-  background: #2f54cf;
-  border-color: #2f54cf;
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
 }
 
 .btn-secondary {
@@ -1205,7 +1205,7 @@
    secondary needs a lighter treatment to stay readable. */
 .btn-secondary.btn-on-dark {
   background: rgba(255, 255, 255, 0.08);
-  color: #c8d0ff;
+  color: #dcddf7;
   border-color: rgba(255, 255, 255, 0.16);
 }
 
@@ -1373,7 +1373,7 @@
   justify-content: space-between;
   padding: 8px 14px;
   background: var(--navy);
-  color: #cdd3f5;
+  color: #dcddf7;
   font-family: var(--mono);
   font-size: 12px;
   flex-shrink: 0;
@@ -1463,17 +1463,6 @@
    the moment dark mode was switched on. */
 .code-panel [class*='cm-theme'] {
   height: 100%;
-}
-
-/* The stock dark editor theme is a neutral grey; the rest of dark mode is
-   navy. Pull the editor onto the same surfaces so it stops looking pasted in. */
-.cm-theme-dark .cm-editor {
-  background: var(--surface);
-}
-
-.cm-theme-dark .cm-gutters {
-  background: var(--panel);
-  border-right: 1px solid var(--line);
 }
 
 .code-panel .cm-editor {
@@ -1574,7 +1563,7 @@
 
 .tier-chev {
   flex-shrink: 0;
-  color: #8b93c4;
+  color: #b9bbe6;
   transition: transform 0.2s ease;
 }
 
@@ -1661,7 +1650,7 @@
 .tier-card.active.solved .tier-card-check,
 :root[data-theme='dark'] .tier-card.active .tier-card-check {
   background: #fff;
-  color: #2a4cc4;
+  color: #5646c0;
 }
 
 .tier-card.active .tier-card-snip {
@@ -1911,7 +1900,7 @@
 }
 
 .myprojects-new:hover {
-  background: rgba(59, 99, 232, 0.08);
+  background: color-mix(in srgb, var(--blue) 8%, transparent);
 }
 
 .myprojects-empty {
@@ -1972,7 +1961,7 @@
 }
 
 .myprojects-item:hover {
-  background: rgba(59, 99, 232, 0.08);
+  background: color-mix(in srgb, var(--blue) 8%, transparent);
 }
 
 .myprojects-item.active {
@@ -2051,7 +2040,7 @@
   margin: 0;
   font-size: 14px;
   line-height: 1.55;
-  color: #c8d0ff;
+  color: #dcddf7;
 }
 
 .project-checklist {
@@ -2277,7 +2266,7 @@
   display: block;
   font-family: var(--mono);
   font-size: 11px;
-  color: #9aa8e8;
+  color: #b9bbe6;
   margin-bottom: 18px;
 }
 
@@ -2299,13 +2288,13 @@
   border-radius: 6px;
   border: none;
   background: none;
-  color: #9aa8e8;
+  color: #b9bbe6;
   cursor: pointer;
 }
 
 .nest-spine-tabs button.active {
   background: var(--blue);
-  color: #fff;
+  color: var(--on-accent);
 }
 
 .nest-spine-search {
@@ -2322,7 +2311,7 @@
 }
 
 .nest-spine-search::placeholder {
-  color: #7783b8;
+  color: #9a9dc6;
 }
 
 .nest-spine-search:focus {
@@ -2332,7 +2321,7 @@
 
 .nest-spine-empty {
   font-size: 12px;
-  color: #7783b8;
+  color: #9a9dc6;
   padding: 4px 8px;
 }
 
@@ -2346,7 +2335,7 @@
   font-size: 11px;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: #9aa4d4; /* was #6f79b8, 4.1:1 on the spine navy */
+  color: #b9bbe6; /* was #9a9dc6, 4.1:1 on the spine navy */
   padding: 10px 8px 4px;
 }
 
@@ -2358,7 +2347,7 @@
   border-radius: 6px;
   border: none;
   background: none;
-  color: #cdd3f5;
+  color: #dcddf7;
   font-family: var(--sans);
   font-size: 13px;
   cursor: pointer;
@@ -2371,7 +2360,7 @@
 
 .nest-chapter-item.active {
   background: var(--blue);
-  color: #fff;
+  color: var(--on-accent);
 }
 
 .nest-page {
@@ -2408,7 +2397,7 @@
 
 
 .nest-example-hl {
-  background: rgba(84, 120, 240, 0.28);
+  background: color-mix(in srgb, var(--blue) 28%, transparent);
   color: #fff;
   font-weight: 700;
   border-radius: 4px;
@@ -2556,7 +2545,7 @@
   margin: 0;
   padding: 12px 14px;
   background: var(--navy);
-  color: #dfe4ff;
+  color: #dcddf7;
   border-radius: 8px;
   font-family: var(--mono);
   font-size: 13px;
@@ -2593,7 +2582,7 @@
 }
 
 .nest-related-chip:hover {
-  background: rgba(59, 99, 232, 0.08);
+  background: color-mix(in srgb, var(--blue) 8%, transparent);
 }
 
 @media (max-width: 700px) {
@@ -2663,7 +2652,7 @@
 .quickfire-ask {
   margin: 0;
   font-size: 12px;
-  color: #9aa4d4;
+  color: #b9bbe6;
 }
 
 .quickfire-stats {
@@ -2724,7 +2713,7 @@
   font-size: 11px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #9aa4d4;
+  color: #b9bbe6;
 }
 
 .quickfire-prompt {
@@ -2737,7 +2726,7 @@
 .quickfire-reveal {
   margin: 0;
   font-size: 14px;
-  color: #b7c0f0;
+  color: #b9bbe6;
   border-top: 1px solid rgba(255, 255, 255, 0.12);
   padding-top: 10px;
 }
@@ -2839,7 +2828,7 @@
 
 .settings-seg-btn.active {
   background: var(--blue);
-  color: #fff;
+  color: var(--on-accent);
 }
 
 .settings-divider {
@@ -2910,7 +2899,7 @@
   padding: 10px 14px;
   border-radius: 8px;
   background: var(--blue);
-  color: #fff;
+  color: var(--on-accent);
   font-weight: 700;
   text-decoration: none;
 }
@@ -2991,10 +2980,6 @@
 
 
 /* Dark editor gutter: line numbers were too faint on the navy. */
-.cm-theme-dark .cm-gutters {
-  color: #9aa4d4;
-}
-
 /* Phones: the editor was 320px tall, so typing pushed the live preview
    completely off screen. Smaller editor, preview stays in view. */
 @media (max-width: 600px) {
@@ -3096,14 +3081,37 @@
   margin: -14px 0 18px;
 }
 
-/* Dark mode: the editor's stock theme is a neutral grey. Give it the
-   site's navy, so the coding window belongs to the page around it. */
+/* Text inside a selected (accent-colored) item */
+.key-cat.active,
+.nest-spine-tabs button.active,
+.nest-chapter-item.active,
+.nest-chapter-item.active *,
+.myprojects-item.active,
+.myprojects-item.active *,
+.tier-card.active,
+.tier-card.active .tier-card-title,
+.tier-card.active .tier-card-snip {
+  color: var(--on-accent);
+}
+
+:root[data-theme='dark'] .tier-card.active .tier-card-snip {
+  background: rgba(255, 255, 255, 0.35);
+}
+
+/* The editor sits on the page color in dark mode, not its stock grey. Keyed
+   on the page's theme: the editor's own cm-theme-* class can still carry the
+   prerendered page's theme after loading. */
 :root[data-theme='dark'] .cm-editor,
 :root[data-theme='dark'] .cm-editor .cm-gutters {
-  background-color: var(--navy);
+  background-color: var(--bg);
 }
 
 :root[data-theme='dark'] .cm-editor .cm-activeLine,
 :root[data-theme='dark'] .cm-editor .cm-activeLineGutter {
-  background-color: rgba(143, 160, 255, 0.08);
+  background-color: rgba(188, 184, 247, 0.08);
+}
+
+:root[data-theme='dark'] .cm-editor .cm-gutters {
+  color: var(--ink-dim);
+  border-right: 1px solid var(--line);
 }

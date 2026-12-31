@@ -2,24 +2,19 @@ import { createContext, useContext, useLayoutEffect, useState, type ReactNode } 
 
 export type Theme = 'light' | 'dark';
 
-const THEME_KEY = 'tagsmiths-theme';
+// Saved only when someone uses the switch. The older 'tagsmiths-theme' key
+// was written on every visit, so it cannot tell a choice from a default.
+const THEME_KEY = 'tagsmiths-theme-choice';
 
-function systemPrefersDark(): boolean {
-  return typeof window !== 'undefined' && window.matchMedia('(prefers-color-scheme: dark)').matches;
-}
-
-// A saved choice always wins. With no saved choice yet, the *default*
-// still follows the OS setting — so someone who's never touched the
-// toggle gets whatever their system already prefers, and the toggle only
-// starts overriding once they've actually used it.
+// Dark is the site's own look (the landing pages are dark in either theme),
+// so it is the default; light is one click away and remembered.
 function loadTheme(): Theme {
   try {
-    const stored = localStorage.getItem(THEME_KEY);
-    if (stored === 'light' || stored === 'dark') return stored;
+    if (localStorage.getItem(THEME_KEY) === 'light') return 'light';
   } catch {
-    // storage unavailable (private window, etc.) — fall through to system preference
+    // storage unavailable (private window, etc.): use the default
   }
-  return systemPrefersDark() ? 'dark' : 'light';
+  return 'dark';
 }
 
 type ThemeContextValue = { theme: Theme; toggleTheme: () => void };
@@ -44,15 +39,18 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     // Two frames: the new colors paint with transitions off, then they come
     // back for ordinary hovers.
     const id = requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('theme-switching')));
-    try {
-      localStorage.setItem(THEME_KEY, theme);
-    } catch {
-      // storage unavailable — theme just won't persist across reloads
-    }
     return () => cancelAnimationFrame(id);
   }, [theme]);
 
-  const toggleTheme = () => setTheme((t) => (t === 'dark' ? 'light' : 'dark'));
+  const toggleTheme = () => {
+    const next = theme === 'dark' ? 'light' : 'dark';
+    setTheme(next);
+    try {
+      localStorage.setItem(THEME_KEY, next);
+    } catch {
+      // storage unavailable: the choice lasts for this page only
+    }
+  };
 
   return <ThemeContext.Provider value={{ theme, toggleTheme }}>{children}</ThemeContext.Provider>;
 }

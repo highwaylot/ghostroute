@@ -1,6 +1,6 @@
 /* The history pages (ai, game design). Self-contained: the workspace's
    App.css is not loaded here. Reading pages follow the light/dark theme;
-   the top bar stays navy like everywhere else. */
+   the top bar stays dark like everywhere else. */
 
 .story {
   min-height: 100vh;
@@ -16,7 +16,7 @@
   padding: 10px 14px;
   border-radius: 8px;
   background: var(--blue);
-  color: #fff;
+  color: var(--on-accent);
   font-weight: 700;
   text-decoration: none;
 }
@@ -33,10 +33,10 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  background: var(--navy);
+  background: var(--bar);
   /* An inset shadow, not a border: a border would shrink the bar's inner
      height and move the logo half a pixel. */
-  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 -1px 0 var(--bar-line);
 }
 
 .story-brand {
@@ -56,10 +56,9 @@
 .story-switch-link {
   font-weight: 700;
   font-size: 14px;
-  color: #9aa4d4;
+  color: #dcddf7;
   text-decoration: none;
-  padding: 6px 10px;
-  border-radius: 8px;
+  padding: 8px 10px;
   min-width: 28px;
   box-sizing: border-box;
   text-align: center;
@@ -72,21 +71,21 @@
 }
 
 .story-switch-link:hover {
-  color: #fff;
+  color: var(--lavender);
 }
 
 .story-switch-link.active {
-  color: #fff;
-  background: rgba(255, 255, 255, 0.1);
+  color: var(--lavender);
+  box-shadow: inset 0 -2px 0 var(--lavender);
 }
 
 .story-theme {
   margin-left: auto;
   font-family: var(--mono);
   font-size: 12px;
-  color: #c8d0ff;
+  color: #dcddf7;
   background: transparent;
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(178, 180, 226, 0.45);
   border-radius: 8px;
   padding: 6px 10px;
   cursor: pointer;
@@ -97,8 +96,7 @@
 }
 
 .story-theme:hover {
-  border-color: rgba(255, 255, 255, 0.45);
-  color: #fff;
+  border-color: var(--lavender);
 }
 
 @media (max-width: 480px) {
@@ -113,7 +111,7 @@
   }
   .story-switch-link {
     font-size: 13px;
-    padding: 6px 6px;
+    padding: 8px 6px;
   }
   /* The long label stays for screen readers; the short one is drawn. */
   .story-switch-long {
@@ -278,7 +276,7 @@
   .story-chip-link.active {
     background: var(--blue);
     border-color: var(--blue);
-    color: #fff;
+    color: var(--on-accent);
   }
   .story-era {
     scroll-margin-top: 64px;
@@ -503,7 +501,7 @@
 }
 
 .story-next-card .story-eyebrow {
-  color: #8f9ada;
+  color: #b9bbe6;
 }
 
 .story-next-title {
@@ -517,7 +515,7 @@
 .story-next-go {
   font-size: 14px;
   font-weight: 700;
-  color: #b7c0f0;
+  color: #b9bbe6;
 }
 
 /* ---------------------------------------------------------------- demos */
@@ -536,7 +534,7 @@
   font-size: 11px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #fff;
+  color: var(--on-accent);
   background: var(--blue);
   border-radius: 999px;
   padding: 2px 8px;
@@ -580,13 +578,13 @@
 }
 
 .demo-btn-primary:hover:not(:disabled) {
-  background: #2f54cf;
+  background: var(--accent-hover);
 }
 
 .demo-btn-primary {
   background: var(--blue);
   border-color: var(--blue);
-  color: #fff;
+  color: var(--on-accent);
 }
 
 .demo-btn:disabled {
@@ -622,7 +620,7 @@
 .demo-chip.active {
   background: var(--blue);
   border-color: var(--blue);
-  color: #fff;
+  color: var(--on-accent);
 }
 
 .demo-input {
