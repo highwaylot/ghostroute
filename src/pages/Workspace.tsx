@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, useLayoutEffect } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { InstructionsRail } from '../components/InstructionsRail';
 import { KeySidebar } from '../components/KeySidebar';
@@ -28,7 +28,7 @@ import { EMAIL_KEY_INDEX, EMAIL_KEY_CATEGORIES, getEmailNestEntry } from '../dat
 import { PreviewFrame } from '../components/PreviewFrame';
 import { Logo } from '../components/Logo';
 import { STEPS } from '../data/steps';
-import { useLayout } from '../lib/layout';
+import { savedLayout, useLayout } from '../lib/layout';
 import { RouteProgress } from '../components/RouteProgress';
 import '../components/Focus.css';
 import { CHAPTERS } from '../data/chapters';
@@ -310,6 +310,12 @@ export default function Workspace() {
   const [keyOpen, setKeyOpen] = useState(false);
   const { theme, toggleTheme } = useTheme();
   const focus = useLayout() === 'focus';
+  // The saved step and layout are on the page now: show it (theme-init.js).
+  // The first render of a prebuilt page is always classic, so wait for the
+  // one that matches the saved layout.
+  useLayoutEffect(() => {
+    if (focus === (savedLayout() === 'focus')) document.documentElement.removeAttribute('data-restoring');
+  }, [focus]);
   const [flash, triggerFlash] = useSuccessFlash();
   const [puzzlesSolved, setPuzzlesSolved] = useState(0);
   const [projectsDone, setProjectsDone] = useState(0);

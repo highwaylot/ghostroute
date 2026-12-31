@@ -73,6 +73,33 @@ const B = 'http://localhost:4173';
     await c2.close();
   }
 
+  // Someone with the focus layout or saved progress never sees the prebuilt
+  // classic step 1 first: watch every frame while the page loads slowly.
+  for (const [name, saved] of [['focus layout', { 'tagsmiths-layout': 'focus' }], ['saved step', { 'tagsmiths-step-v3': '3' }], ['new visitor', {}]]) {
+    const c3 = await b.newContext();
+    await c3.route('**/assets/*.js', async (r) => { await new Promise((f) => setTimeout(f, 250)); await r.continue(); });
+    const q = await c3.newPage();
+    await q.addInitScript((s) => {
+      try { for (const k in s) localStorage.setItem(k, s[k]); } catch { return; }
+      window.seen = [];
+      const look = () => {
+        const m = document.querySelector('#workspace-main');
+        if (m && getComputedStyle(m).visibility === 'visible') {
+          const at = document.querySelector('.fx-progress') ? 'focus' : `classic ${/(\d+)\s*\/\s*15/.exec(document.querySelector('.stats')?.textContent || '')?.[1]}`;
+          if (window.seen.at(-1) !== at) window.seen.push(at);
+        }
+        requestAnimationFrame(look);
+      };
+      look();
+    }, saved);
+    await q.goto(B + '/html/website', { waitUntil: 'networkidle' });
+    await q.waitForSelector('.cm-content');
+    await q.waitForTimeout(300);
+    const seen = await q.evaluate(() => window.seen.join(' > '));
+    ok(`course page, ${name}: nothing else shows first`, seen === { 'focus layout': 'focus', 'saved step': 'classic 4', 'new visitor': 'classic 1' }[name], seen);
+    await c3.close();
+  }
+
   // Dark is the default whatever the system prefers; light is remembered.
   await p.goto(B + '/reference', { waitUntil: 'networkidle' });
   const theme = () => p.evaluate(() => document.documentElement.dataset.theme);

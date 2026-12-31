@@ -9,7 +9,7 @@ const LAYOUT_KEY = 'tagsmiths-layout';
 const listeners = new Set<() => void>();
 let current: Layout | null = null;
 
-function read(): Layout {
+export function savedLayout(): Layout {
   if (current) return current;
   try {
     current = localStorage.getItem(LAYOUT_KEY) === 'focus' ? 'focus' : 'classic';
@@ -36,7 +36,7 @@ export function useLayout(): Layout {
       listeners.add(l);
       return () => listeners.delete(l);
     },
-    read,
+    savedLayout,
     () => 'classic',
   );
 }

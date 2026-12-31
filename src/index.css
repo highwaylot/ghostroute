@@ -318,3 +318,19 @@ html.page-transition {
     transform: scale(0.985);
   }
 }
+
+/* Set by theme-init.js, removed by Workspace.tsx: hides the prebuilt lesson
+   while the saved layout and step are put in place. If the app never starts,
+   the lesson appears anyway after three seconds. */
+html[data-restoring] #workspace-main {
+  animation: restoring 3s step-end both;
+}
+
+@keyframes restoring {
+  from {
+    visibility: hidden;
+  }
+  to {
+    visibility: visible;
+  }
+}
