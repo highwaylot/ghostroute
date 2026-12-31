@@ -12,6 +12,12 @@ const isStoryPath = (to: string) => /^\/(ai|game-design)(\/|#|$)/.test(to);
 const isReferencePath = (to: string) => /^\/reference(\/|#|$)/.test(to);
 const isBlogPath = (to: string) => /^\/blog(\/|#|$)/.test(to);
 
+// A page keeps the security policy it was loaded with. The reading pages and
+// the landing pages load with a strict one, which the output preview would
+// inherit: scripts a learner writes would not run. So the first move into the
+// workspace from those pages is a full page load (index.css fades it too).
+const loadedStrict = typeof window !== 'undefined' && !isWorkspacePath(window.location.pathname);
+
 // Moving between the landing pages and the workspace used to be a hard cut:
 // in light mode the whole navy screen turned white at once. With the
 // browser's view-transition API, the old page fades out to navy and the
@@ -20,6 +26,10 @@ const isBlogPath = (to: string) => /^\/blog(\/|#|$)/.test(to);
 // Browsers without the API, and people who ask for reduced motion, get the
 // plain navigation.
 export async function navigateWithTransition(navigate: (to: string) => void, to: string) {
+  if (loadedStrict && isWorkspacePath(to)) {
+    window.location.assign(to);
+    return;
+  }
   // Lazy pages are loaded first, so the transition never captures a
   // "loading" screen as the new page.
   if (isWorkspacePath(to)) await loadWorkspace();

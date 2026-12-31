@@ -269,6 +269,14 @@ html.theme-switching *::after {
    The logo is on the same pixel on every page but the landing ones, so it
    is pinned above both and never moves or fades.
    --------------------------------------------------------------------- */
+/* The same fade when the move is a full page load (see loadedStrict in
+   TransitionLink). */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
 html.page-transition {
   background: var(--bar);
 }

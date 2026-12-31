@@ -55,6 +55,24 @@ const B = 'http://localhost:4173';
   await pick('classic');
   ok('classic layout: one click back', !(await p.$('.app-focus')) && !!(await p.$('.track')) && (await p.textContent('.cm-content')).includes('mine'));
 
+  // The output runs a learner's script however they reached the course: the
+  // strict policy of the page they came from must not follow them.
+  for (const [from, link] of [['/', '.home-start'], ['/html', 'a[href="/html/website"]']]) {
+    const c2 = await b.newContext();
+    const q = await c2.newPage();
+    await q.addInitScript(() => { try { localStorage.setItem('tagsmiths-code', '<p>hi</p><script>document.body.dataset.ran = 1</' + 'script>'); } catch { /* the preview has no storage */ } });
+    await q.goto(B + from, { waitUntil: 'networkidle' });
+    await q.click(link);
+    await q.waitForSelector('.output-panel iframe', { timeout: 8000 });
+    let ran = false;
+    for (let i = 0; i < 20 && !ran; i++) {
+      await q.waitForTimeout(200);
+      ran = await q.frames().at(-1).evaluate(() => document.body?.dataset.ran === '1').catch(() => false);
+    }
+    ok(`from ${from}: a script in the output runs`, ran);
+    await c2.close();
+  }
+
   // Dark is the default whatever the system prefers; light is remembered.
   await p.goto(B + '/reference', { waitUntil: 'networkidle' });
   const theme = () => p.evaluate(() => document.documentElement.dataset.theme);
